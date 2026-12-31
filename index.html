@@ -73,6 +73,15 @@
   footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;transition:transform .3s;opacity:0}
   .toast.show{transform:translateX(-50%);opacity:1}
+  .funbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+  .thermo{margin:14px 0 4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+  .thermo .bar{height:14px}
+  .thermo .bar i{background:linear-gradient(90deg,#2eaa5e,#f2b705,#d64541)}
+  .heart{position:fixed;bottom:20px;font-size:26px;pointer-events:none;animation:floatUp 2.6s ease-out forwards;z-index:50}
+  @keyframes floatUp{to{transform:translateY(-70vh) rotate(20deg);opacity:0}}
+  .deco{font-size:15px;margin-top:2px}
+  .pulse{display:inline-block;animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 </style>
 </head>
 <body>
@@ -92,6 +101,16 @@
     </div>
   </header>
 
+  <div class="funbar">
+    <button class="btn primary" id="ateBtn">🍽️ Я поела</button>
+    <button class="btn" id="hugBtn">🤗 Обнять бабушку</button>
+    <button class="btn" id="pieBtn">🥟 Съесть пирожок</button>
+    <span class="btn" style="cursor:default">🥟 Пирожков напекли: <b id="pieCount">0</b></span>
+    <span class="btn" style="cursor:default">🤗 Обнимашек: <b id="hugCount">0</b></span>
+  </div>
+  <div class="thermo"><b>🌡️ Термометр переживаний:</b> <span id="thermoLabel">спокойны</span>
+    <div class="bar"><i id="thermoBar" style="width:20%"></i></div>
+  </div>
   <section class="stats">
     <div class="stat"><b id="todayCount">0</b><span data-i18n="today">пожеланий сегодня · цель 250</span><div class="bar"><i id="goalBar"></i></div></div>
     <div class="stat"><b id="totalCount">0</b><span data-i18n="total">пожеланий всего</span></div>
@@ -218,7 +237,7 @@ function renderGrid(){
       <div class="name">${esc(gName(m))}</div>
       <div class="trad" style="color:${m.trad.color}">${esc(tradName(m.trad))}</div>
       <div class="status"><span class="dot ${STATUS[m.status][1]}"></span>${statusLabel(m.status)}</div>
-      <div class="intent">${esc(intentText(m.intent))}</div></div>`).join("");
+      <div class="intent">${esc(intentText(m.intent))}</div><div class="deco"><span class="pulse">❤️</span> 🧤 🧶</div></div>`).join("");
   $("activeCount").textContent = monks.filter(m => m.status === "praying").length;
   $("confCount").textContent = monks.filter(m => m.status === "confession").length;
 }
@@ -425,6 +444,33 @@ document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
 
 $("headAvatars").innerHTML = TRADITIONS.map(t => hatSVG(t.id)).join("");
 applyLang();
+
+let pies = store.get("pies", 25), hugs = store.get("hugs", 0), calmUntil = 0;
+function renderFun(){ $("pieCount").textContent = pies; $("hugCount").textContent = hugs; }
+function hearts(n){
+  for (let i = 0; i < n; i++){
+    const s = document.createElement("span"); s.className = "heart"; s.textContent = ["❤️","🧡","💛","🧤"][i % 4];
+    s.style.left = (10 + Math.random() * 80) + "vw"; s.style.animationDelay = (i * 0.12) + "s";
+    document.body.appendChild(s); setTimeout(() => s.remove(), 3200);
+  }
+}
+function thermo(){
+  const calm = Date.now() < calmUntil;
+  const level = calm ? 12 : 45 + Math.round(35 * Math.abs(Math.sin(Date.now() / 900000)));
+  $("thermoBar").style.width = level + "%";
+  $("thermoLabel").textContent = calm ? "бабушки спокойны, ты поела" :
+    level < 55 ? "переживают по расписанию" : level < 72 ? "переживают сильно, шапку надела?" : "почти звонят маме";
+}
+$("ateBtn").onclick = () => { calmUntil = Date.now() + 5 * 60 * 1000; hearts(14); toast("Все 25 бабушек выдохнули ❤️ Спокойны на 5 минут"); thermo(); };
+$("hugBtn").onclick = () => {
+  const m = monks[Math.floor(Math.random() * monks.length)]; hugs++; store.set("hugs", hugs); renderFun(); hearts(8);
+  toast(gName(m) + " обнимает: тёплая ты моя, поешь и отдохни 🤗");
+};
+$("pieBtn").onclick = () => { pies = Math.max(0, pies - 1) + 3; store.set("pies", pies); renderFun(); hearts(5); toast("Пирожок съеден. Бабушки радуются и пекут ещё 🥟"); };
+setInterval(() => { pies++; store.set("pies", pies); renderFun(); }, 60000);
+setInterval(thermo, 30000);
+renderFun(); thermo();
+
 renderLegend(); renderGrid(); renderStats(); renderIntentions(); renderSupervisors();
 for (let i = 0; i < 5; i++) tick();
 setInterval(tick, 4000);
