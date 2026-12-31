@@ -70,10 +70,11 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>25 нейро-бабушек 🙏</h1>
-      <p class="sub">Пять культур, одна смена заботы: здоровья, долгих лет и чтобы ты поела.</p>
+      <h1 data-i18n="title">25 нейро-бабушек 🙏</h1>
+      <p class="sub" data-i18n="subtitle">Пять культур, одна смена заботы: здоровья, долгих лет и чтобы ты поела.</p>
     </div>
     <div>
+      <span class="langsw"><button class="btn small" data-lang="ru">RU</button> <button class="btn small" data-lang="he">עברית</button> <button class="btn small" data-lang="en">EN</button></span>
       <button class="btn" id="notifyBtn">🔔 Уведомления о переживаниях</button>
       <button class="btn" id="pauseBtn">Накормить всех бабушек</button>
       <button class="btn primary" id="shareBtn">Поделиться</button>
@@ -81,24 +82,24 @@
   </header>
 
   <section class="stats">
-    <div class="stat"><b id="todayCount">0</b><span>пожеланий сегодня · цель 250</span><div class="bar"><i id="goalBar"></i></div></div>
-    <div class="stat"><b id="totalCount">0</b><span>пожеланий всего</span></div>
-    <div class="stat"><b id="activeCount">25</b><span>на смене сейчас</span></div>
-    <div class="stat"><b id="confCount">0</b><span>сильно переживают</span></div>
+    <div class="stat"><b id="todayCount">0</b><span data-i18n="today">пожеланий сегодня · цель 250</span><div class="bar"><i id="goalBar"></i></div></div>
+    <div class="stat"><b id="totalCount">0</b><span data-i18n="total">пожеланий всего</span></div>
+    <div class="stat"><b id="activeCount">25</b><span data-i18n="shift">на смене сейчас</span></div>
+    <div class="stat"><b id="confCount">0</b><span data-i18n="worried">сильно переживают</span></div>
   </section>
 
-  <h2>Кто есть кто — по платочкам</h2>
+  <h2 data-i18n="who">Кто есть кто — по платочкам</h2>
   <div class="legend" id="legend"></div>
 
   <div class="grid" id="grid"></div>
 
   <div class="cols">
     <section>
-      <h2>Живая лента</h2>
+      <h2 data-i18n="feed">Живая лента</h2>
       <div class="panel"><ul class="feed" id="feed"></ul></div>
     </section>
     <section>
-      <h2>Намерения</h2>
+      <h2 data-i18n="intentions">Намерения</h2>
       <div class="panel">
         <div id="intentions"></div>
         <form class="add" id="addForm">
@@ -113,7 +114,7 @@
     </section>
   </div>
 
-  <h2>Главные бабушки</h2>
+  <h2 data-i18n="heads">Главные бабушки</h2>
   <p class="sub">Они следят, чтобы пожеланий хватило и никто не дремал.</p>
   <div class="sup" id="supervisors"></div>
   <p style="text-align:center;margin-top:16px">
@@ -180,7 +181,7 @@ const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 function toast(msg){
   const el = $("toast"); el.textContent = msg; el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 2600);
+  setTimeout(() => el.classList.remove("show"), 6000);
 }
 function pickIntention(){
   const active = intentions.filter(i => i.active);
@@ -321,13 +322,14 @@ const WORRIES = [
 let notifyTimer = null;
 function sendWorry(){
   const monk = monks[Math.floor(Math.random() * monks.length)];
-  const text = WORRIES[Math.floor(Math.random() * WORRIES.length)];
+  const pool = lang === "ru" ? WORRIES : (WORRIES_I18N[lang] || WORRIES);
+  const text = pool[Math.floor(Math.random() * pool.length)];
   addFeed(monk, text);
   if ("Notification" in window && Notification.permission === "granted"){
-    try{ new Notification(monk.name + " переживает 👵", {body: text, tag: "neurograndmas-worry"}); }
-    catch(e){ toast(monk.name + " переживает: " + text); }
+    try{ new Notification(monk.name + " " + I18N[lang].worries + " 👵", {body: text, tag: "neurograndmas-worry"}); }
+    catch(e){ toast(monk.name + " " + I18N[lang].worries + ": " + text); }
   } else {
-    toast(monk.name + " переживает: " + text);
+    toast(monk.name + " " + I18N[lang].worries + ": " + text);
   }
 }
 function setNotify(on){
@@ -352,6 +354,34 @@ $("notifyBtn").onclick = async () => {
 };
 if (store.get("notify", false)) setNotify(true);
 
+
+const I18N = {
+  ru:{title:"25 нейро-бабушек 🙏",subtitle:"Пять культур, одна смена заботы: здоровья, долгих лет и чтобы ты поела.",today:"переживаний сегодня · цель 250",total:"переживаний всего",shift:"на смене сейчас",worried:"сильно переживают",who:"Кто есть кто — по платочкам",feed:"Живая лента переживаний",intentions:"О чём переживают бабушки",heads:"Главные бабушки",notify:"🔔 Уведомления о переживаниях",notifyOn:"🔔 Переживания включены",pause:"Накормить всех бабушек",share:"Поделиться",worries:"переживает"},
+  he:{title:"25 סבתות נוירו 🙏",subtitle:"חמש תרבויות, משמרת דאגה אחת: בריאות, חיים ארוכים ושאכלת.",today:"דאגות היום · יעד 250",total:"דאגות בסך הכול",shift:"במשמרת עכשיו",worried:"דואגות מאוד",who:"מי זאת מי — לפי המטפחת",feed:"רצף הדאגות החי",intentions:"על מה הסבתות דואגות",heads:"הסבתות הראשיות",notify:"🔔 התראות דאגה",notifyOn:"🔔 הדאגות פעילות",pause:"להאכיל את כל הסבתות",share:"שיתוף",worries:"דואגת"},
+  en:{title:"25 Neuro-Grandmas 🙏",subtitle:"Five cultures, one caring shift: health, long life, and making sure you ate.",today:"worries today · goal 250",total:"worries total",shift:"on shift now",worried:"very worried",who:"Who is who — by headscarf",feed:"Live worry feed",intentions:"What grandmas worry about",heads:"Head grandmas",notify:"🔔 Worry notifications",notifyOn:"🔔 Worries on",pause:"Feed all grandmas",share:"Share",worries:"is worried"},
+};
+const WORRIES_I18N = {
+  he:["אכלת? ומה עם הכובע?","כמה ישנת? הסבתות סופרות.","לא קר לך? שימי גרביים.","המעיל סגור? יש רוח!","איפה הצעיף? תצטנני.","שימי נעלי בית, הרצפה קרה.","הגב ישר? אל תתכופפי.","אכלת מרק? ומנה עיקרית?","התקשרת לאמא? היא גם דואגת.","לקחת מטרייה? הבטיחו גשם."],
+  en:["Did you eat? And the hat?","How much did you sleep? Grandmas are counting.","Aren't you cold? Put socks on.","Coat zipped? It's windy!","Where's your scarf? You'll catch cold.","Slippers on, the floor is cold.","Back straight? Don't slouch.","Did you eat soup? And a main course?","Did you call mom? She worries too.","Got an umbrella? Rain was promised."],
+};
+let lang = store.get("lang", "ru");
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = I18N[lang][el.dataset.i18n]; if (v) el.textContent = v;
+  });
+  $("notifyBtn").textContent = store.get("notify", false) ? I18N[lang].notifyOn : I18N[lang].notify;
+  $("pauseBtn").textContent = I18N[lang].pause;
+  $("shareBtn").textContent = I18N[lang].share;
+  document.querySelectorAll("[data-lang]").forEach(b =>
+    b.style.fontWeight = b.dataset.lang === lang ? "700" : "400");
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
+  lang = b.dataset.lang; store.set("lang", lang); applyLang();
+});
+
+applyLang();
 renderLegend(); renderGrid(); renderStats(); renderIntentions(); renderSupervisors();
 for (let i = 0; i < 5; i++) tick();
 setInterval(tick, 4000);
