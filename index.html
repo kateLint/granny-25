@@ -197,7 +197,7 @@ function renderLegend(){
   document.querySelectorAll("[data-filter]").forEach(b =>
     b.onclick = () => { filter = b.dataset.filter; renderLegend(); renderGrid(); });
 }
-const STATUS = {praying:["молится",""], resting:["отдыхает","rest"], confession:["переживают","conf"]};
+const STATUS = {praying:["переживает",""], resting:["дремлет","rest"], confession:["сильно переживает","conf"]};
 function renderGrid(){
   $("grid").innerHTML = monks
     .filter(m => filter === "all" || m.trad.id === filter)
