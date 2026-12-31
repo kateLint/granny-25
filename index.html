@@ -237,7 +237,7 @@ function renderGrid(){
       <div class="name">${esc(gName(m))}</div>
       <div class="trad" style="color:${m.trad.color}">${esc(tradName(m.trad))}</div>
       <div class="status"><span class="dot ${STATUS[m.status][1]}"></span>${statusLabel(m.status)}</div>
-      <div class="intent">${esc(intentText(m.intent))}</div><div class="deco"><span class="pulse">❤️</span> 🧤 🧶</div></div>`).join("");
+      <div class="intent">${esc(intentText(m.intent))}</div><div class="deco"><span class="pulse">❤️</span> ${["🧤","🧶","🥟","🍵","🧣","🪴","📞","🍰","🧦","🌸"][ (m.idx + TRADITIONS.indexOf(m.trad)*2) % 10 ]}</div></div>`).join("");
   $("activeCount").textContent = monks.filter(m => m.status === "praying").length;
   $("confCount").textContent = monks.filter(m => m.status === "confession").length;
 }
