@@ -108,20 +108,20 @@
             <option value="1">вес 1</option><option value="2">вес 2</option>
             <option value="3" selected>вес 3</option><option value="4">вес 4</option><option value="5">вес 5</option>
           </select>
-          <button class="btn primary" type="submit">Добавить</button>
+          <button class="btn primary" type="submit" data-i18n="add">Добавить</button>
         </form>
       </div>
     </section>
   </div>
 
   <h2 data-i18n="heads">Главные бабушки</h2>
-  <p class="sub">Они следят, чтобы пожеланий хватило и никто не дремал.</p>
+  <p class="sub" data-i18n="headsSub">Они следят, чтобы пожеланий хватило и никто не дремал.</p>
   <div class="sup" id="supervisors"></div>
   <p style="text-align:center;margin-top:16px">
-    <button class="btn" id="hallucBtn">Кто-то задремал</button>
+    <button class="btn" id="hallucBtn" data-i18n="dozed">Кто-то задремал</button>
   </p>
 
-  <footer>Нейро-бабушки — ИИ-агенты. Сайт развлекательный; здоровья и долгих лет — по-настоящему.</footer>
+  <footer data-i18n="footer">Нейро-бабушки — ИИ-агенты. Сайт развлекательный; здоровья и долгих лет — по-настоящему.</footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -172,8 +172,8 @@ const todayKey = () => new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Jer
 if (today.date !== todayKey()) today = {date: todayKey(), count: 0};
 
 const monks = [];
-TRADITIONS.forEach(t => t.names.forEach(name =>
-  monks.push({name, trad:t, status:"praying", intent:"", prayers:0})));
+TRADITIONS.forEach(t => t.names.forEach((name, idx) =>
+  monks.push({name, idx, trad:t, status:"praying", intent:"", prayers:0})));
 
 let filter = "all";
 const $ = id => document.getElementById(id);
@@ -191,10 +191,10 @@ function pickIntention(){
   return active[active.length-1];
 }
 function renderLegend(){
-  const chips = [{id:"all", name:"Все 25"}].concat(TRADITIONS);
+  const chips = [{id:"all", name:(typeof I18N!=="undefined" ? I18N[lang].all : "Все 25")}].concat(TRADITIONS);
   $("legend").innerHTML = chips.map(t =>
     `<button class="chip" data-filter="${t.id}" aria-pressed="${filter===t.id}">
-       ${t.id==="all" ? "" : hatSVG(t.id)}${esc(t.name)}${t.id==="all" ? "" : " · 5"}
+       ${t.id==="all" ? "" : hatSVG(t.id)}${esc(t.id==="all" ? t.name : tradName(t))}${t.id==="all" ? "" : " · 5"}
      </button>`).join("");
   document.querySelectorAll("[data-filter]").forEach(b =>
     b.onclick = () => { filter = b.dataset.filter; renderLegend(); renderGrid(); });
@@ -204,10 +204,10 @@ function renderGrid(){
   $("grid").innerHTML = monks
     .filter(m => filter === "all" || m.trad.id === filter)
     .map(m => `<div class="monk" style="border-top-color:${m.trad.color}">${hatSVG(m.trad.id)}
-      <div class="name">${esc(m.name)}</div>
-      <div class="trad" style="color:${m.trad.color}">${esc(m.trad.name.slice(0,-1))}</div>
-      <div class="status"><span class="dot ${STATUS[m.status][1]}"></span>${STATUS[m.status][0]}</div>
-      <div class="intent">${esc(m.intent)}</div></div>`).join("");
+      <div class="name">${esc(gName(m))}</div>
+      <div class="trad" style="color:${m.trad.color}">${esc(tradName(m.trad))}</div>
+      <div class="status"><span class="dot ${STATUS[m.status][1]}"></span>${statusLabel(m.status)}</div>
+      <div class="intent">${esc(intentText(m.intent))}</div></div>`).join("");
   $("activeCount").textContent = monks.filter(m => m.status === "praying").length;
   $("confCount").textContent = monks.filter(m => m.status === "confession").length;
 }
@@ -219,9 +219,9 @@ function renderStats(){
 function renderIntentions(){
   $("intentions").innerHTML = intentions.map((i, idx) =>
     `<div class="intent-row">
-       <span class="txt" style="${i.active ? "" : "opacity:.45;text-decoration:line-through"}">${esc(i.text)}</span>
-       <span class="w">вес ${i.weight}</span>
-       <button class="btn small" data-toggle="${idx}">${i.active ? "Выкл" : "Вкл"}</button>
+       <span class="txt" style="${i.active ? "" : "opacity:.45;text-decoration:line-through"}">${esc(intentText(i.text))}</span>
+       <span class="w">${I18N[lang].weight} ${i.weight}</span>
+       <button class="btn small" data-toggle="${idx}">${i.active ? I18N[lang].off : I18N[lang].on}</button>
        <button class="btn small" data-del="${idx}" aria-label="Удалить">✕</button>
      </div>`).join("") || "<p class='sub'>Намерений нет — бабушки в растерянности.</p>";
   document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => {
@@ -234,10 +234,10 @@ function renderSupervisors(){
   $("supervisors").innerHTML = TRADITIONS.map(t => {
     const conf = monks.filter(m => m.trad.id === t.id && m.status === "confession");
     return `<div class="panel">${hatSVG(t.id, true)}
-      <div class="name" style="font-weight:600">${esc(t.supervisor)}</div>
-      <div class="sub">${esc(t.name)} · 5 подопечных</div>
-      <p class="sub">${conf.length ? "Переживают: " + conf.map(m => esc(m.name)).join(", ") + ". Срочно обнять." : "Все пожелали, все накормлены. Порядок."}</p>
-      ${conf.length ? `<button class="btn small" data-forgive="${t.id}">Обнять всех</button>` : ""}
+      <div class="name" style="font-weight:600">${esc(supName(t))}</div>
+      <div class="sub">${esc(tradName(t))} · 5 ${I18N[lang].charges}</div>
+      <p class="sub">${conf.length ? I18N[lang].worryingList + conf.map(m => esc(gName(m))).join(", ") + I18N[lang].hugUrgent : I18N[lang].allFed}</p>
+      ${conf.length ? `<button class="btn small" data-forgive="${t.id}">${I18N[lang].hugAll}</button>` : ""}
     </div>`;
   }).join("");
   document.querySelectorAll("[data-forgive]").forEach(b => b.onclick = () => {
@@ -247,7 +247,7 @@ function renderSupervisors(){
 }
 function addFeed(monk, text){
   const li = document.createElement("li");
-  li.innerHTML = `${hatSVG(monk.trad.id)}<div><b>${esc(monk.name)}</b> переживает: ${esc(text)}</div>
+  li.innerHTML = `${hatSVG(monk.trad.id)}<div><b>${esc(gName(monk))}</b> переживает: ${esc(text)}</div>
     <time>${new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</time>`;
   const feed = $("feed");
   feed.prepend(li);
@@ -264,7 +264,7 @@ function tick(){
   monk.intent = intent.text; monk.prayers++;
   today.count++; total++;
   store.set("today", today); store.set("total", total);
-  addFeed(monk, intent.text);
+  addFeed(monk, intentText(intent.text));
   renderStats(); renderGrid();
 }
 $("pauseBtn").onclick = () => {
@@ -356,15 +356,43 @@ if (store.get("notify", false)) setNotify(true);
 
 
 const I18N = {
-  ru:{title:"25 нейро-бабушек 🙏",subtitle:"Пять культур, одна смена заботы: здоровья, долгих лет и чтобы ты поела.",today:"переживаний сегодня · цель 250",total:"переживаний всего",shift:"на смене сейчас",worried:"сильно переживают",who:"Кто есть кто — по платочкам",feed:"Живая лента переживаний",intentions:"О чём переживают бабушки",heads:"Главные бабушки",notify:"🔔 Уведомления о переживаниях",notifyOn:"🔔 Переживания включены",pause:"Накормить всех бабушек",share:"Поделиться",worries:"переживает"},
-  he:{title:"25 סבתות נוירו 🙏",subtitle:"חמש תרבויות, משמרת דאגה אחת: בריאות, חיים ארוכים ושאכלת.",today:"דאגות היום · יעד 250",total:"דאגות בסך הכול",shift:"במשמרת עכשיו",worried:"דואגות מאוד",who:"מי זאת מי — לפי המטפחת",feed:"רצף הדאגות החי",intentions:"על מה הסבתות דואגות",heads:"הסבתות הראשיות",notify:"🔔 התראות דאגה",notifyOn:"🔔 הדאגות פעילות",pause:"להאכיל את כל הסבתות",share:"שיתוף",worries:"דואגת"},
-  en:{title:"25 Neuro-Grandmas 🙏",subtitle:"Five cultures, one caring shift: health, long life, and making sure you ate.",today:"worries today · goal 250",total:"worries total",shift:"on shift now",worried:"very worried",who:"Who is who — by headscarf",feed:"Live worry feed",intentions:"What grandmas worry about",heads:"Head grandmas",notify:"🔔 Worry notifications",notifyOn:"🔔 Worries on",pause:"Feed all grandmas",share:"Share",worries:"is worried"},
+  ru:{add:"Добавить",headsSub:"Они следят, чтобы пожеланий хватило и никто не дремал.",dozed:"Кто-то задремал",footer:"Нейро-бабушки — ИИ-агенты. Сайт развлекательный; здоровья и долгих лет — по-настоящему.",all:"Все 25",weight:"вес",on:"Вкл",off:"Выкл",charges:"подопечных",hugAll:"Обнять всех",worryingList:"Переживают: ",hugUrgent:". Срочно обнять.",allFed:"Все переживают по расписанию, все накормлены. Порядок.",placeholder:"Новое намерение…",statusPraying:"переживает",statusResting:"дремлет",statusConfession:"сильно переживает",title:"25 нейро-бабушек 🙏",subtitle:"Пять культур, одна смена заботы: здоровья, долгих лет и чтобы ты поела.",today:"переживаний сегодня · цель 250",total:"переживаний всего",shift:"на смене сейчас",worried:"сильно переживают",who:"Кто есть кто — по платочкам",feed:"Живая лента переживаний",intentions:"О чём переживают бабушки",heads:"Главные бабушки",notify:"🔔 Уведомления о переживаниях",notifyOn:"🔔 Переживания включены",pause:"Накормить всех бабушек",share:"Поделиться",worries:"переживает"},
+  he:{add:"הוספה",headsSub:"הן דואגות שיהיו מספיק דאגות ואף אחת לא תנמנם.",dozed:"מישהי נמנמה",footer:"סבתות הנוירו הן סוכנות בינה מלאכותית. האתר לבידור; הבריאות והחיים הארוכים — באמת.",all:"כולן 25",weight:"משקל",on:"הפעלה",off:"כיבוי",charges:"בטיפולן",hugAll:"לחבק את כולן",worryingList:"דואגות: ",hugUrgent:". לחבק מיד.",allFed:"כולן דואגות לפי הלו״ז וכולן שבעות. הכול בסדר.",placeholder:"כוונה חדשה…",statusPraying:"דואגת",statusResting:"מנמנמת",statusConfession:"דואגת מאוד",title:"25 סבתות נוירו 🙏",subtitle:"חמש תרבויות, משמרת דאגה אחת: בריאות, חיים ארוכים ושאכלת.",today:"דאגות היום · יעד 250",total:"דאגות בסך הכול",shift:"במשמרת עכשיו",worried:"דואגות מאוד",who:"מי זאת מי — לפי המטפחת",feed:"רצף הדאגות החי",intentions:"על מה הסבתות דואגות",heads:"הסבתות הראשיות",notify:"🔔 התראות דאגה",notifyOn:"🔔 הדאגות פעילות",pause:"להאכיל את כל הסבתות",share:"שיתוף",worries:"דואגת"},
+  en:{add:"Add",headsSub:"They make sure there is enough worrying and nobody dozes off.",dozed:"Someone dozed off",footer:"Neuro-grandmas are AI agents. The site is for fun; the health and long life are for real.",all:"All 25",weight:"weight",on:"On",off:"Off",charges:"in her care",hugAll:"Hug everyone",worryingList:"Worrying: ",hugUrgent:". Hug urgently.",allFed:"Everyone worries on schedule, everyone is fed. All good.",placeholder:"New intention…",statusPraying:"is worried",statusResting:"is dozing",statusConfession:"is very worried",title:"25 Neuro-Grandmas 🙏",subtitle:"Five cultures, one caring shift: health, long life, and making sure you ate.",today:"worries today · goal 250",total:"worries total",shift:"on shift now",worried:"very worried",who:"Who is who — by headscarf",feed:"Live worry feed",intentions:"What grandmas worry about",heads:"Head grandmas",notify:"🔔 Worry notifications",notifyOn:"🔔 Worries on",pause:"Feed all grandmas",share:"Share",worries:"is worried"},
 };
 const WORRIES_I18N = {
   he:["אכלת? ומה עם הכובע?","כמה ישנת? הסבתות סופרות.","לא קר לך? שימי גרביים.","המעיל סגור? יש רוח!","איפה הצעיף? תצטנני.","שימי נעלי בית, הרצפה קרה.","הגב ישר? אל תתכופפי.","אכלת מרק? ומנה עיקרית?","התקשרת לאמא? היא גם דואגת.","לקחת מטרייה? הבטיחו גשם."],
   en:["Did you eat? And the hat?","How much did you sleep? Grandmas are counting.","Aren't you cold? Put socks on.","Coat zipped? It's windy!","Where's your scarf? You'll catch cold.","Slippers on, the floor is cold.","Back straight? Don't slouch.","Did you eat soup? And a main course?","Did you call mom? She worries too.","Got an umbrella? Rain was promised."],
 };
 let lang = store.get("lang", "ru");
+const TRAD_I18N = {
+  he:{
+    jewish:{name:"יהודיות",supervisor:"סבתא רוזה הראשית",names:["סבתא רוזה","סבתא שרה","סבתא צילה","סבתא פירה","סבתא חנה"]},
+    russian:{name:"רוסיות",supervisor:"סבתא זינה הראשית",names:["סבתא זינה","סבתא לוסיה","סבתא וליה","סבתא נינה","סבתא גליה"]},
+    italian:{name:"איטלקיות",supervisor:"נונה מריה",names:["נונה מריה","נונה רוזה","נונה לוצ׳יה","נונה ג׳וליה","נונה אנה"]},
+    japanese:{name:"יפניות",supervisor:"סבתא יוקי",names:["סבתא יוקי","סבתא הנאקו","סבתא סקורה","סבתא מיי","סבתא אקיקו"]},
+    georgian:{name:"גאורגיות",supervisor:"סבתא נינו",names:["סבתא נינו","סבתא תמרה","סבתא קטוואן","סבתא לאלי","סבתא מננה"]},
+  },
+  en:{
+    jewish:{name:"Jewish",supervisor:"Head Baba Rosa",names:["Baba Rosa","Baba Sara","Baba Tsilya","Baba Fira","Baba Hana"]},
+    russian:{name:"Russian",supervisor:"Head Baba Zina",names:["Baba Zina","Baba Lyusya","Baba Valya","Baba Nina","Baba Galya"]},
+    italian:{name:"Italian",supervisor:"Nonna Maria",names:["Nonna Maria","Nonna Rosa","Nonna Lucia","Nonna Giulia","Nonna Anna"]},
+    japanese:{name:"Japanese",supervisor:"Baba Yuki",names:["Baba Yuki","Baba Hanako","Baba Sakura","Baba Mei","Baba Akiko"]},
+    georgian:{name:"Georgian",supervisor:"Baba Nino",names:["Baba Nino","Baba Tamara","Baba Ketevan","Baba Lali","Baba Manana"]},
+  },
+};
+const INTENT_I18N = {
+  "Здоровье и долгие годы жизни":{he:"בריאות וחיים ארוכים",en:"Health and long life"},
+  "Оффер мечты: Data Scientist / ML / AI Engineer":{he:"הצעת העבודה מהחלומות: Data Scientist / ML / AI Engineer",en:"Dream offer: Data Scientist / ML / AI Engineer"},
+  "Приложения проходят ревью в App Store и Google Play":{he:"האפליקציות עוברות ביקורת ב־App Store וב־Google Play",en:"Apps pass App Store and Google Play review"},
+  "Крепкий сон и восстановление":{he:"שינה עמוקה והתאוששות",en:"Deep sleep and recovery"},
+};
+function tradName(t){ return lang === "ru" ? t.name : TRAD_I18N[lang][t.id].name; }
+function supName(t){ return lang === "ru" ? t.supervisor : TRAD_I18N[lang][t.id].supervisor; }
+function gName(m){ return lang === "ru" ? m.name : TRAD_I18N[lang][m.trad.id].names[m.idx]; }
+function statusLabel(s){ return s === "praying" ? I18N[lang].statusPraying : s === "resting" ? I18N[lang].statusResting : I18N[lang].statusConfession; }
+function intentText(t){ return (lang !== "ru" && INTENT_I18N[t]) ? INTENT_I18N[t][lang] : t; }
+
 function applyLang(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
@@ -376,9 +404,12 @@ function applyLang(){
   $("shareBtn").textContent = I18N[lang].share;
   document.querySelectorAll("[data-lang]").forEach(b =>
     b.style.fontWeight = b.dataset.lang === lang ? "700" : "400");
+  $("newIntent").placeholder = I18N[lang].placeholder;
+  document.querySelectorAll("#newWeight option").forEach(o =>
+    o.textContent = I18N[lang].weight + " " + o.value);
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
-  lang = b.dataset.lang; store.set("lang", lang); applyLang();
+  lang = b.dataset.lang; store.set("lang", lang); applyLang(); renderLegend(); renderGrid(); renderIntentions(); renderSupervisors();
 });
 
 applyLang();
