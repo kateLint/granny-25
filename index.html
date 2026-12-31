@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>25 нейро-бабушек</title>
-<meta name="description" content="25 ИИ-нейро-бабушек пяти культур желают здоровья и долгих лет жизни. Цель — 250 пожеланий в день.">
+<meta name="description" content="25 ИИ-нейро-бабушек пяти культур желают здоровья и долгих лет жизни. Цель - 250 пожеланий в день.">
 <style>
   :root{
     --bg:#ffffff; --ink:#1c1c22; --muted:#6b6b78; --line:#e8e8ef; --card:#fff;
@@ -88,7 +88,7 @@
     <div class="stat"><b id="confCount">0</b><span data-i18n="worried">сильно переживают</span></div>
   </section>
 
-  <h2 data-i18n="who">Кто есть кто — по платочкам</h2>
+  <h2 data-i18n="who">Кто есть кто - по платочкам</h2>
   <div class="legend" id="legend"></div>
 
   <div class="grid" id="grid"></div>
@@ -121,7 +121,7 @@
     <button class="btn" id="hallucBtn" data-i18n="dozed">Кто-то задремал</button>
   </p>
 
-  <footer data-i18n="footer">Нейро-бабушки — ИИ-агенты. Сайт развлекательный; здоровья и долгих лет — по-настоящему.</footer>
+  <footer data-i18n="footer">Нейро-бабушки - ИИ-агенты. Сайт развлекательный; здоровья и долгих лет - по-настоящему.</footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -223,7 +223,7 @@ function renderIntentions(){
        <span class="w">${I18N[lang].weight} ${i.weight}</span>
        <button class="btn small" data-toggle="${idx}">${i.active ? I18N[lang].off : I18N[lang].on}</button>
        <button class="btn small" data-del="${idx}" aria-label="Удалить">✕</button>
-     </div>`).join("") || "<p class='sub'>Намерений нет — бабушки в растерянности.</p>";
+     </div>`).join("") || "<p class='sub'>Намерений нет - бабушки в растерянности.</p>";
   document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => {
     intentions[+b.dataset.toggle].active = !intentions[+b.dataset.toggle].active; saveIntentions(); });
   document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
@@ -347,7 +347,7 @@ $("notifyBtn").onclick = async () => {
     try{ await Notification.requestPermission(); }catch(e){}
   }
   if (on && (!("Notification" in window) || Notification.permission !== "granted")){
-    toast("Браузер не дал разрешение — переживания будут всплывать на сайте 👵");
+    toast("Браузер не дал разрешение - переживания будут всплывать на сайте 👵");
   }
   setNotify(on);
   if (on) toast("Бабушки будут переживать вслух каждые 3 минуты 👵");
@@ -356,9 +356,9 @@ if (store.get("notify", false)) setNotify(true);
 
 
 const I18N = {
-  ru:{add:"Добавить",headsSub:"Они следят, чтобы пожеланий хватило и никто не дремал.",dozed:"Кто-то задремал",footer:"Нейро-бабушки — ИИ-агенты. Сайт развлекательный; здоровья и долгих лет — по-настоящему.",all:"Все 25",weight:"вес",on:"Вкл",off:"Выкл",charges:"подопечных",hugAll:"Обнять всех",worryingList:"Переживают: ",hugUrgent:". Срочно обнять.",allFed:"Все переживают по расписанию, все накормлены. Порядок.",placeholder:"Новое намерение…",statusPraying:"переживает",statusResting:"дремлет",statusConfession:"сильно переживает",title:"25 нейро-бабушек 🙏",subtitle:"Пять культур, одна смена заботы: здоровья, долгих лет и чтобы ты поела.",today:"переживаний сегодня · цель 250",total:"переживаний всего",shift:"на смене сейчас",worried:"сильно переживают",who:"Кто есть кто — по платочкам",feed:"Живая лента переживаний",intentions:"О чём переживают бабушки",heads:"Главные бабушки",notify:"🔔 Уведомления о переживаниях",notifyOn:"🔔 Переживания включены",pause:"Накормить всех бабушек",share:"Поделиться",worries:"переживает"},
-  he:{add:"הוספה",headsSub:"הן דואגות שיהיו מספיק דאגות ואף אחת לא תנמנם.",dozed:"מישהי נמנמה",footer:"סבתות הנוירו הן סוכנות בינה מלאכותית. האתר לבידור; הבריאות והחיים הארוכים — באמת.",all:"כולן 25",weight:"משקל",on:"הפעלה",off:"כיבוי",charges:"בטיפולן",hugAll:"לחבק את כולן",worryingList:"דואגות: ",hugUrgent:". לחבק מיד.",allFed:"כולן דואגות לפי הלו״ז וכולן שבעות. הכול בסדר.",placeholder:"כוונה חדשה…",statusPraying:"דואגת",statusResting:"מנמנמת",statusConfession:"דואגת מאוד",title:"25 סבתות נוירו 🙏",subtitle:"חמש תרבויות, משמרת דאגה אחת: בריאות, חיים ארוכים ושאכלת.",today:"דאגות היום · יעד 250",total:"דאגות בסך הכול",shift:"במשמרת עכשיו",worried:"דואגות מאוד",who:"מי זאת מי — לפי המטפחת",feed:"רצף הדאגות החי",intentions:"על מה הסבתות דואגות",heads:"הסבתות הראשיות",notify:"🔔 התראות דאגה",notifyOn:"🔔 הדאגות פעילות",pause:"להאכיל את כל הסבתות",share:"שיתוף",worries:"דואגת"},
-  en:{add:"Add",headsSub:"They make sure there is enough worrying and nobody dozes off.",dozed:"Someone dozed off",footer:"Neuro-grandmas are AI agents. The site is for fun; the health and long life are for real.",all:"All 25",weight:"weight",on:"On",off:"Off",charges:"in her care",hugAll:"Hug everyone",worryingList:"Worrying: ",hugUrgent:". Hug urgently.",allFed:"Everyone worries on schedule, everyone is fed. All good.",placeholder:"New intention…",statusPraying:"is worried",statusResting:"is dozing",statusConfession:"is very worried",title:"25 Neuro-Grandmas 🙏",subtitle:"Five cultures, one caring shift: health, long life, and making sure you ate.",today:"worries today · goal 250",total:"worries total",shift:"on shift now",worried:"very worried",who:"Who is who — by headscarf",feed:"Live worry feed",intentions:"What grandmas worry about",heads:"Head grandmas",notify:"🔔 Worry notifications",notifyOn:"🔔 Worries on",pause:"Feed all grandmas",share:"Share",worries:"is worried"},
+  ru:{add:"Добавить",headsSub:"Они следят, чтобы пожеланий хватило и никто не дремал.",dozed:"Кто-то задремал",footer:"Нейро-бабушки - ИИ-агенты. Сайт развлекательный; здоровья и долгих лет - по-настоящему.",all:"Все 25",weight:"вес",on:"Вкл",off:"Выкл",charges:"подопечных",hugAll:"Обнять всех",worryingList:"Переживают: ",hugUrgent:". Срочно обнять.",allFed:"Все переживают по расписанию, все накормлены. Порядок.",placeholder:"Новое намерение…",statusPraying:"переживает",statusResting:"дремлет",statusConfession:"сильно переживает",title:"25 нейро-бабушек 🙏",subtitle:"Пять культур, одна смена заботы: здоровья, долгих лет и чтобы ты поела.",today:"переживаний сегодня · цель 250",total:"переживаний всего",shift:"на смене сейчас",worried:"сильно переживают",who:"Кто есть кто - по платочкам",feed:"Живая лента переживаний",intentions:"О чём переживают бабушки",heads:"Главные бабушки",notify:"🔔 Уведомления о переживаниях",notifyOn:"🔔 Переживания включены",pause:"Накормить всех бабушек",share:"Поделиться",worries:"переживает"},
+  he:{add:"הוספה",headsSub:"הן דואגות שיהיו מספיק דאגות ואף אחת לא תנמנם.",dozed:"מישהי נמנמה",footer:"סבתות הנוירו הן סוכנות בינה מלאכותית. האתר לבידור; הבריאות והחיים הארוכים - באמת.",all:"כולן 25",weight:"משקל",on:"הפעלה",off:"כיבוי",charges:"בטיפולן",hugAll:"לחבק את כולן",worryingList:"דואגות: ",hugUrgent:". לחבק מיד.",allFed:"כולן דואגות לפי הלו״ז וכולן שבעות. הכול בסדר.",placeholder:"כוונה חדשה…",statusPraying:"דואגת",statusResting:"מנמנמת",statusConfession:"דואגת מאוד",title:"25 סבתות נוירו 🙏",subtitle:"חמש תרבויות, משמרת דאגה אחת: בריאות, חיים ארוכים ושאכלת.",today:"דאגות היום · יעד 250",total:"דאגות בסך הכול",shift:"במשמרת עכשיו",worried:"דואגות מאוד",who:"מי זאת מי - לפי המטפחת",feed:"רצף הדאגות החי",intentions:"על מה הסבתות דואגות",heads:"הסבתות הראשיות",notify:"🔔 התראות דאגה",notifyOn:"🔔 הדאגות פעילות",pause:"להאכיל את כל הסבתות",share:"שיתוף",worries:"דואגת"},
+  en:{add:"Add",headsSub:"They make sure there is enough worrying and nobody dozes off.",dozed:"Someone dozed off",footer:"Neuro-grandmas are AI agents. The site is for fun; the health and long life are for real.",all:"All 25",weight:"weight",on:"On",off:"Off",charges:"in her care",hugAll:"Hug everyone",worryingList:"Worrying: ",hugUrgent:". Hug urgently.",allFed:"Everyone worries on schedule, everyone is fed. All good.",placeholder:"New intention…",statusPraying:"is worried",statusResting:"is dozing",statusConfession:"is very worried",title:"25 Neuro-Grandmas 🙏",subtitle:"Five cultures, one caring shift: health, long life, and making sure you ate.",today:"worries today · goal 250",total:"worries total",shift:"on shift now",worried:"very worried",who:"Who is who - by headscarf",feed:"Live worry feed",intentions:"What grandmas worry about",heads:"Head grandmas",notify:"🔔 Worry notifications",notifyOn:"🔔 Worries on",pause:"Feed all grandmas",share:"Share",worries:"is worried"},
 };
 const WORRIES_I18N = {
   he:["אכלת? ומה עם הכובע?","כמה ישנת? הסבתות סופרות.","לא קר לך? שימי גרביים.","המעיל סגור? יש רוח!","איפה הצעיף? תצטנני.","שימי נעלי בית, הרצפה קרה.","הגב ישר? אל תתכופפי.","אכלת מרק? ומנה עיקרית?","התקשרת לאמא? היא גם דואגת.","לקחת מטרייה? הבטיחו גשם."],
