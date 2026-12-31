@@ -7,26 +7,35 @@
 <meta name="description" content="25 ИИ-нейро-бабушек пяти культур желают здоровья и долгих лет жизни. Цель - 250 пожеланий в день.">
 <style>
   :root{
-    --bg:#ffffff; --ink:#1c1c22; --muted:#6b6b78; --line:#e8e8ef; --card:#fff;
+    --bg:#fdfaf6; --ink:#2b2118; --muted:#7a6a5c; --line:#ead9c8; --card:#fff; --accent:#c1440e;
     --orthodox:#3b3b46; --muslim:#0e9594; --jewish:#2f5fd0; --buddhist:#a63d40; --hindu:#e07a1f;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
   .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
-  header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
-    background:linear-gradient(120deg,#fff7ed,#fdf2f8 45%,#eff6ff);border:1px solid var(--line);
-    border-radius:24px;padding:22px 24px;box-shadow:0 6px 24px rgba(20,20,40,.06)}
-  h1{font-size:clamp(28px,5vw,44px);margin:0;letter-spacing:-.02em}
-  .sub{color:var(--muted);margin:4px 0 0}
+  header{position:relative;background:#fbeedd;background-image:radial-gradient(#ecd3b8 1.6px,transparent 1.7px);background-size:26px 26px;
+    border:1px solid var(--line);border-radius:28px;padding:26px 26px 22px;box-shadow:0 6px 24px rgba(90,50,10,.07)}
+  .langrow{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-bottom:14px;color:var(--muted)}
+  .langsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+  .langsw button{border:0;background:transparent;padding:9px 18px;font-size:15px;cursor:pointer;color:var(--muted)}
+  .langsw button.on{background:var(--accent);color:#fff;font-weight:700}
+  .headbtns{position:absolute;top:78px;right:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  [dir=rtl] .headbtns{right:auto;left:26px;align-items:flex-start}
+  .avatars{display:flex;margin:16px 0 8px}
+  .avatars svg{width:52px;height:52px;background:#fff;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(90,50,10,.12);margin-right:-12px}
+  .cultures-note{color:var(--muted);font-weight:600}
+  @media(max-width:640px){.headbtns{position:static;flex-direction:row;flex-wrap:wrap;margin-top:14px}}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,7vw,58px);line-height:1.05;margin:0;max-width:6.2em}
+  .sub{color:var(--muted);margin:12px 0 0;font-size:18px;max-width:22em}
   .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;font-size:15px;cursor:pointer}
-  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
   .btn:active{transform:scale(.98)}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 8px}
-  .stat{border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 2px 10px rgba(20,20,40,.06);background:linear-gradient(180deg,#fff,#fafaff)}
-  .stat b{font-size:34px;display:block;line-height:1.1}
+  .stat{border:1px solid var(--line);border-radius:22px;padding:20px 18px;box-shadow:0 2px 10px rgba(90,50,10,.05);background:#fff;text-align:center}
+  .stat b{font-family:Georgia,serif;font-size:44px;display:block;line-height:1.1}
   .stat span{color:var(--muted);font-size:13px}
   .bar{height:10px;background:#f0f0f5;border-radius:999px;overflow:hidden;margin-top:8px}
-  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--muslim),var(--hindu));width:0;transition:width .6s}
+  .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .6s}
   .legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
   .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;background:#fff;cursor:pointer;font-size:14px}
   .chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
@@ -69,13 +78,15 @@
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <h1 data-i18n="title">25 нейро-бабушек 🙏</h1>
-      <p class="sub" data-i18n="subtitle">Пять культур, одна смена заботы: здоровья, долгих лет и чтобы ты поела.</p>
+    <div class="langrow"><span data-i18n="langLabel">Язык</span>
+      <span class="langsw"><button data-lang="ru">Русский</button><button data-lang="he">עברית</button><button data-lang="en">English</button></span>
     </div>
-    <div>
-      <span class="langsw"><button class="btn small" data-lang="ru">RU</button> <button class="btn small" data-lang="he">עברית</button> <button class="btn small" data-lang="en">EN</button></span>
-      <button class="btn" id="notifyBtn">🔔 Уведомления о переживаниях</button>
+    <h1 data-i18n="title">25 нейро-бабушек</h1>
+    <p class="sub" data-i18n="subtitle">Не молятся - переживают, как все бабушки: поела ли ты, где твои пирожки, шапка и тёплые носки.</p>
+    <div class="avatars" id="headAvatars"></div>
+    <div class="cultures-note" data-i18n="culturesNote">Пять культур - по пять бабушек в каждой</div>
+    <div class="headbtns">
+      <button class="btn" id="notifyBtn">🔔 Уведомления</button>
       <button class="btn" id="pauseBtn">Накормить всех бабушек</button>
       <button class="btn primary" id="shareBtn">Поделиться</button>
     </div>
@@ -356,9 +367,9 @@ if (store.get("notify", false)) setNotify(true);
 
 
 const I18N = {
-  ru:{add:"Добавить",headsSub:"Они следят, чтобы пожеланий хватило и никто не дремал.",dozed:"Кто-то задремал",footer:"Нейро-бабушки - ИИ-агенты. Сайт развлекательный; здоровья и долгих лет - по-настоящему.",all:"Все 25",weight:"вес",on:"Вкл",off:"Выкл",charges:"подопечных",hugAll:"Обнять всех",worryingList:"Переживают: ",hugUrgent:". Срочно обнять.",allFed:"Все переживают по расписанию, все накормлены. Порядок.",placeholder:"Новое намерение…",statusPraying:"переживает",statusResting:"дремлет",statusConfession:"сильно переживает",title:"25 нейро-бабушек 🙏",subtitle:"Пять культур, одна смена заботы: здоровья, долгих лет и чтобы ты поела.",today:"переживаний сегодня · цель 250",total:"переживаний всего",shift:"на смене сейчас",worried:"сильно переживают",who:"Кто есть кто - по платочкам",feed:"Живая лента переживаний",intentions:"О чём переживают бабушки",heads:"Главные бабушки",notify:"🔔 Уведомления о переживаниях",notifyOn:"🔔 Переживания включены",pause:"Накормить всех бабушек",share:"Поделиться",worries:"переживает"},
-  he:{add:"הוספה",headsSub:"הן דואגות שיהיו מספיק דאגות ואף אחת לא תנמנם.",dozed:"מישהי נמנמה",footer:"סבתות הנוירו הן סוכנות בינה מלאכותית. האתר לבידור; הבריאות והחיים הארוכים - באמת.",all:"כולן 25",weight:"משקל",on:"הפעלה",off:"כיבוי",charges:"בטיפולן",hugAll:"לחבק את כולן",worryingList:"דואגות: ",hugUrgent:". לחבק מיד.",allFed:"כולן דואגות לפי הלו״ז וכולן שבעות. הכול בסדר.",placeholder:"כוונה חדשה…",statusPraying:"דואגת",statusResting:"מנמנמת",statusConfession:"דואגת מאוד",title:"25 סבתות נוירו 🙏",subtitle:"חמש תרבויות, משמרת דאגה אחת: בריאות, חיים ארוכים ושאכלת.",today:"דאגות היום · יעד 250",total:"דאגות בסך הכול",shift:"במשמרת עכשיו",worried:"דואגות מאוד",who:"מי זאת מי - לפי המטפחת",feed:"רצף הדאגות החי",intentions:"על מה הסבתות דואגות",heads:"הסבתות הראשיות",notify:"🔔 התראות דאגה",notifyOn:"🔔 הדאגות פעילות",pause:"להאכיל את כל הסבתות",share:"שיתוף",worries:"דואגת"},
-  en:{add:"Add",headsSub:"They make sure there is enough worrying and nobody dozes off.",dozed:"Someone dozed off",footer:"Neuro-grandmas are AI agents. The site is for fun; the health and long life are for real.",all:"All 25",weight:"weight",on:"On",off:"Off",charges:"in her care",hugAll:"Hug everyone",worryingList:"Worrying: ",hugUrgent:". Hug urgently.",allFed:"Everyone worries on schedule, everyone is fed. All good.",placeholder:"New intention…",statusPraying:"is worried",statusResting:"is dozing",statusConfession:"is very worried",title:"25 Neuro-Grandmas 🙏",subtitle:"Five cultures, one caring shift: health, long life, and making sure you ate.",today:"worries today · goal 250",total:"worries total",shift:"on shift now",worried:"very worried",who:"Who is who - by headscarf",feed:"Live worry feed",intentions:"What grandmas worry about",heads:"Head grandmas",notify:"🔔 Worry notifications",notifyOn:"🔔 Worries on",pause:"Feed all grandmas",share:"Share",worries:"is worried"},
+  ru:{add:"Добавить",headsSub:"Они следят, чтобы пожеланий хватило и никто не дремал.",dozed:"Кто-то задремал",footer:"Нейро-бабушки - ИИ-агенты. Сайт развлекательный; здоровья и долгих лет - по-настоящему.",all:"Все 25",weight:"вес",on:"Вкл",off:"Выкл",charges:"подопечных",hugAll:"Обнять всех",worryingList:"Переживают: ",hugUrgent:". Срочно обнять.",allFed:"Все переживают по расписанию, все накормлены. Порядок.",placeholder:"Новое намерение…",statusPraying:"переживает",statusResting:"дремлет",statusConfession:"сильно переживает",title:"25 нейро-бабушек",subtitle:"Не молятся - переживают, как все бабушки: поела ли ты, где твои пирожки, шапка и тёплые носки.",langLabel:"Язык",culturesNote:"Пять культур - по пять бабушек в каждой",today:"переживаний сегодня · цель 250",total:"переживаний всего",shift:"на смене сейчас",worried:"сильно переживают",who:"Кто есть кто - по платочкам",feed:"Живая лента переживаний",intentions:"О чём переживают бабушки",heads:"Главные бабушки",notify:"🔔 Уведомления",notifyOn:"🔔 Переживания включены",pause:"Накормить всех бабушек",share:"Поделиться",worries:"переживает"},
+  he:{add:"הוספה",headsSub:"הן דואגות שיהיו מספיק דאגות ואף אחת לא תנמנם.",dozed:"מישהי נמנמה",footer:"סבתות הנוירו הן סוכנות בינה מלאכותית. האתר לבידור; הבריאות והחיים הארוכים - באמת.",all:"כולן 25",weight:"משקל",on:"הפעלה",off:"כיבוי",charges:"בטיפולן",hugAll:"לחבק את כולן",worryingList:"דואגות: ",hugUrgent:". לחבק מיד.",allFed:"כולן דואגות לפי הלו״ז וכולן שבעות. הכול בסדר.",placeholder:"כוונה חדשה…",statusPraying:"דואגת",statusResting:"מנמנמת",statusConfession:"דואגת מאוד",title:"25 סבתות נוירו",subtitle:"הן לא מתפללות - הן דואגות, כמו כל הסבתות: אכלת, איפה הפירושקי, הכובע והגרביים החמים.",langLabel:"שפה",culturesNote:"חמש תרבויות - חמש סבתות בכל אחת",today:"דאגות היום · יעד 250",total:"דאגות בסך הכול",shift:"במשמרת עכשיו",worried:"דואגות מאוד",who:"מי זאת מי - לפי המטפחת",feed:"רצף הדאגות החי",intentions:"על מה הסבתות דואגות",heads:"הסבתות הראשיות",notify:"🔔 התראות",notifyOn:"🔔 הדאגות פעילות",pause:"להאכיל את כל הסבתות",share:"שיתוף",worries:"דואגת"},
+  en:{add:"Add",headsSub:"They make sure there is enough worrying and nobody dozes off.",dozed:"Someone dozed off",footer:"Neuro-grandmas are AI agents. The site is for fun; the health and long life are for real.",all:"All 25",weight:"weight",on:"On",off:"Off",charges:"in her care",hugAll:"Hug everyone",worryingList:"Worrying: ",hugUrgent:". Hug urgently.",allFed:"Everyone worries on schedule, everyone is fed. All good.",placeholder:"New intention…",statusPraying:"is worried",statusResting:"is dozing",statusConfession:"is very worried",title:"25 Neuro-Grandmas",subtitle:"They do not pray - they worry, like all grandmas: did you eat, where are your pirozhki, hat and warm socks.",langLabel:"Language",culturesNote:"Five cultures - five grandmas in each",today:"worries today · goal 250",total:"worries total",shift:"on shift now",worried:"very worried",who:"Who is who - by headscarf",feed:"Live worry feed",intentions:"What grandmas worry about",heads:"Head grandmas",notify:"🔔 Notifications",notifyOn:"🔔 Worries on",pause:"Feed all grandmas",share:"Share",worries:"is worried"},
 };
 const WORRIES_I18N = {
   he:["אכלת? ומה עם הכובע?","כמה ישנת? הסבתות סופרות.","לא קר לך? שימי גרביים.","המעיל סגור? יש רוח!","איפה הצעיף? תצטנני.","שימי נעלי בית, הרצפה קרה.","הגב ישר? אל תתכופפי.","אכלת מרק? ומנה עיקרית?","התקשרת לאמא? היא גם דואגת.","לקחת מטרייה? הבטיחו גשם."],
@@ -403,7 +414,7 @@ function applyLang(){
   $("pauseBtn").textContent = I18N[lang].pause;
   $("shareBtn").textContent = I18N[lang].share;
   document.querySelectorAll("[data-lang]").forEach(b =>
-    b.style.fontWeight = b.dataset.lang === lang ? "700" : "400");
+    b.classList.toggle("on", b.dataset.lang === lang));
   $("newIntent").placeholder = I18N[lang].placeholder;
   document.querySelectorAll("#newWeight option").forEach(o =>
     o.textContent = I18N[lang].weight + " " + o.value);
@@ -412,6 +423,7 @@ document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
   lang = b.dataset.lang; store.set("lang", lang); applyLang(); renderLegend(); renderGrid(); renderIntentions(); renderSupervisors();
 });
 
+$("headAvatars").innerHTML = TRADITIONS.map(t => hatSVG(t.id)).join("");
 applyLang();
 renderLegend(); renderGrid(); renderStats(); renderIntentions(); renderSupervisors();
 for (let i = 0; i < 5; i++) tick();
