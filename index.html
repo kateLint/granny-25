@@ -74,6 +74,7 @@
       <p class="sub">Пять культур, одна смена заботы: здоровья, долгих лет и чтобы ты поела.</p>
     </div>
     <div>
+      <button class="btn" id="notifyBtn">🔔 Уведомления о переживаниях</button>
       <button class="btn" id="pauseBtn">Накормить всех бабушек</button>
       <button class="btn primary" id="shareBtn">Поделиться</button>
     </div>
@@ -245,7 +246,7 @@ function renderSupervisors(){
 }
 function addFeed(monk, text){
   const li = document.createElement("li");
-  li.innerHTML = `${hatSVG(monk.trad.id)}<div><b>${esc(monk.name)}</b> желает: ${esc(text)}</div>
+  li.innerHTML = `${hatSVG(monk.trad.id)}<div><b>${esc(monk.name)}</b> переживает: ${esc(text)}</div>
     <time>${new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</time>`;
   const feed = $("feed");
   feed.prepend(li);
@@ -294,6 +295,48 @@ $("shareBtn").onclick = async () => {
   try{ await navigator.clipboard.writeText(data.text + " " + data.url); toast("Ссылка скопирована"); }
   catch(e){ toast("Скопируй ссылку из адресной строки"); }
 };
+
+const WORRIES = [
+  "Ты поела? А шапку надела?",
+  "Сколько ты спала? Бабушки считают.",
+  "Ты не замёрзла? Надень носки.",
+  "Отдохни немного, мы переживаем.",
+  "Воды попила? И поешь нормально.",
+  "Мы переживаем, но верим в тебя.",
+];
+let notifyTimer = null;
+function sendWorry(){
+  const monk = monks[Math.floor(Math.random() * monks.length)];
+  const text = WORRIES[Math.floor(Math.random() * WORRIES.length)];
+  addFeed(monk, text);
+  if ("Notification" in window && Notification.permission === "granted"){
+    try{ new Notification(monk.name + " переживает 👵", {body: text, tag: "neurograndmas-worry"}); }
+    catch(e){ toast(monk.name + " переживает: " + text); }
+  } else {
+    toast(monk.name + " переживает: " + text);
+  }
+}
+function setNotify(on){
+  store.set("notify", on);
+  $("notifyBtn").textContent = on ? "🔔 Переживания включены" : "🔔 Уведомления о переживаниях";
+  clearInterval(notifyTimer); notifyTimer = null;
+  if (on){
+    setTimeout(sendWorry, 15000);
+    notifyTimer = setInterval(sendWorry, 3 * 60 * 1000);
+  }
+}
+$("notifyBtn").onclick = async () => {
+  const on = !store.get("notify", false);
+  if (on && "Notification" in window && Notification.permission === "default"){
+    try{ await Notification.requestPermission(); }catch(e){}
+  }
+  if (on && (!("Notification" in window) || Notification.permission !== "granted")){
+    toast("Браузер не дал разрешение — переживания будут всплывать на сайте 👵");
+  }
+  setNotify(on);
+  if (on) toast("Бабушки будут переживать вслух каждые 3 минуты 👵");
+};
+if (store.get("notify", false)) setNotify(true);
 
 renderLegend(); renderGrid(); renderStats(); renderIntentions(); renderSupervisors();
 for (let i = 0; i < 5; i++) tick();
