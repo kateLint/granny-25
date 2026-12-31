@@ -4,140 +4,262 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>25 нейро-бабушек</title>
-<meta name="description" content="25 ИИ-нейро-бабушек пяти культур желают здоровья и долгих лет жизни. Цель - 250 пожеланий в день.">
+<meta name="description" content="25 нейро-бабушек пяти культур переживают за тебя: поела ли ты, где твои пирожки, шапка и тёплые носки.">
 <style>
   :root{
-    --bg:#fdfaf6; --ink:#2b2118; --muted:#7a6a5c; --line:#ead9c8; --card:#fff; --accent:#c1440e;
-    --orthodox:#3b3b46; --muslim:#0e9594; --jewish:#2f5fd0; --buddhist:#a63d40; --hindu:#e07a1f;
+    --bg:#fdfaf6; --ink:#2b2118; --muted:#7a6a5c; --line:#ead9c8; --card:#ffffff;
+    --accent:#c1440e; --cream:#fbeedd; --soft:#fff6ea;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-  .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
-  header{position:relative;background:#fbeedd;background-image:radial-gradient(#ecd3b8 1.6px,transparent 1.7px);background-size:26px 26px;
-    border:1px solid var(--line);border-radius:28px;padding:26px 26px 22px;box-shadow:0 6px 24px rgba(90,50,10,.07)}
-  .langrow{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-bottom:14px;color:var(--muted)}
+  html{overflow-x:hidden}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.45 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px 14px 56px}
+  button{font:inherit}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:10px 18px;font-size:15px;cursor:pointer;box-shadow:0 1px 4px rgba(90,50,10,.06)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .btn:active{transform:scale(.97)}
+  .btn.small{padding:5px 12px;font-size:13px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin:34px 0 6px}
+  .h2sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+
+  /* ---------- header ---------- */
+  header{position:relative;overflow:hidden;background:var(--cream);
+    background-image:radial-gradient(#ecd3b8 1.6px,transparent 1.7px);background-size:26px 26px;
+    border:1px solid var(--line);border-radius:28px;padding:20px 22px 24px;
+    box-shadow:0 6px 24px rgba(90,50,10,.07)}
+  .snow{position:absolute;color:#e8c9a8;opacity:.75;pointer-events:none;font-size:15px}
+  .langrow{display:flex;align-items:center;gap:10px;justify-content:flex-end;color:var(--muted);
+    position:relative;z-index:2;flex-wrap:wrap}
   .langsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
-  .langsw button{border:0;background:transparent;padding:9px 18px;font-size:15px;cursor:pointer;color:var(--muted)}
+  .langsw button{border:0;background:transparent;padding:9px 16px;font-size:15px;cursor:pointer;color:var(--muted)}
   .langsw button.on{background:var(--accent);color:#fff;font-weight:700}
-  .headbtns{position:absolute;top:78px;right:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
-  [dir=rtl] .headbtns{right:auto;left:26px;align-items:flex-start}
-  .avatars{display:flex;margin:16px 0 8px}
-  .avatars svg{width:52px;height:52px;background:#fff;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(90,50,10,.12);margin-right:-12px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,8vw,60px);
+    line-height:1.04;margin:14px 0 0;max-width:5.4em;font-weight:700}
+  .sub{color:var(--muted);margin:14px 0 0;font-size:18px;max-width:21em}
+  .avatars{display:flex;margin:18px 0 8px}
+  .avatars svg{width:54px;height:54px;background:#fff;border-radius:50%;border:2px solid #fff;
+    box-shadow:0 2px 8px rgba(90,50,10,.14);margin-inline-end:-12px}
   .cultures-note{color:var(--muted);font-weight:600}
-  @media(max-width:640px){.headbtns{position:static;flex-direction:row;flex-wrap:wrap;margin-top:14px}}
-  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,7vw,58px);line-height:1.05;margin:0;max-width:6.2em}
-  .sub{color:var(--muted);margin:12px 0 0;font-size:18px;max-width:22em}
-  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;font-size:15px;cursor:pointer}
-  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .btn:active{transform:scale(.98)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 8px}
-  .stat{border:1px solid var(--line);border-radius:22px;padding:20px 18px;box-shadow:0 2px 10px rgba(90,50,10,.05);background:#fff;text-align:center}
+  .headbtns{position:absolute;top:76px;inset-inline-end:22px;display:flex;flex-direction:column;
+    gap:10px;align-items:flex-end;z-index:2}
+  [dir=rtl] .headbtns{align-items:flex-start}
+  .badge{display:inline-block;min-width:20px;text-align:center;background:var(--accent);color:#fff;
+    border-radius:999px;font-size:12px;font-weight:700;padding:1px 6px;margin-inline-start:6px;vertical-align:2px}
+  @media(max-width:680px){
+    .headbtns{position:static;flex-direction:row;flex-wrap:wrap;margin-top:16px;align-items:center}
+    [dir=rtl] .headbtns{align-items:center}
+  }
+
+  /* ---------- notifications panel ---------- */
+  .notify-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:22px;
+    padding:18px;margin-top:14px;box-shadow:0 4px 18px rgba(90,50,10,.07)}
+  .notify-panel.open{display:block}
+  .notify-panel h3{margin:0 0 4px;font-family:Georgia,serif;font-size:20px}
+  .notify-panel .note{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .notify-list{list-style:none;margin:0 0 12px;padding:0;max-height:300px;overflow:auto}
+  .notify-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f6ead9;font-size:14px}
+  .notify-list li:last-child{border-bottom:0}
+  .notify-list svg{width:34px;height:34px;flex:0 0 auto}
+  .newtag{background:var(--accent);color:#fff;border-radius:999px;font-size:11px;font-weight:700;
+    padding:1px 8px;margin-inline-start:6px;white-space:nowrap}
+  .notify-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:15px}
+  .switch input{width:20px;height:20px;accent-color:var(--accent)}
+  .modes{display:flex;gap:12px;flex-wrap:wrap}
+  .modes label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:14px}
+  .modes input{accent-color:var(--accent);width:17px;height:17px}
+
+  /* ---------- counters ---------- */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 4px}
+  @media(min-width:820px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{border:1px solid var(--line);border-radius:22px;padding:18px 14px;background:#fff;
+    text-align:center;box-shadow:0 2px 10px rgba(90,50,10,.05)}
   .stat b{font-family:Georgia,serif;font-size:44px;display:block;line-height:1.1}
-  .stat span{color:var(--muted);font-size:13px}
-  .bar{height:10px;background:#f0f0f5;border-radius:999px;overflow:hidden;margin-top:8px}
+  .stat b.hot{color:var(--accent)}
+  .stat span{color:var(--muted);font-size:14px}
+  .bar{height:10px;background:#f3e7d7;border-radius:999px;overflow:hidden;margin-top:10px}
   .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .6s}
-  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
-  .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;background:#fff;cursor:pointer;font-size:14px}
-  .chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
-  .chip svg{width:26px;height:26px}
-  h2{font-size:20px;margin:30px 0 12px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-  .monk{border:1px solid var(--line);border-top:5px solid var(--line);border-radius:18px;padding:16px 14px;text-align:center;box-shadow:0 2px 10px rgba(20,20,40,.06);transition:transform .15s,box-shadow .15s}
-  .monk:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,20,40,.10)}
-  .monk svg{width:78px;height:78px}
-  .monk .name{font-weight:700;font-size:17px;margin-top:6px}
-  .monk .trad{color:var(--muted);font-size:13px}
-  .monk .status{font-size:13px;margin-top:6px}
-  .monk .intent{font-size:12px;color:var(--muted);margin-top:4px;min-height:2.4em}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2eaa5e;margin-right:5px}
-  .dot.rest{background:#c9c9d4}.dot.conf{background:#d97706}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  @media(max-width:760px){.cols{grid-template-columns:1fr}}
-  .panel{border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(20,20,40,.05)}
-  .feed{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
-  .feed li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f2f2f7;font-size:14px}
-  .feed li:last-child{border-bottom:0}
-  .feed svg{width:30px;height:30px;flex:0 0 auto}
-  .feed time{color:var(--muted);font-size:12px;white-space:nowrap}
-  .intent-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f2f2f7}
-  .intent-row:last-child{border-bottom:0}
-  .intent-row .txt{flex:1}
-  .intent-row .w{color:var(--muted);font-size:13px;white-space:nowrap}
-  .small{padding:5px 11px;font-size:13px}
-  form.add{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  form.add input[type=text]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px}
-  form.add select{border:1px solid var(--line);border-radius:999px;padding:10px;background:#fff}
-  .sup{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-  .sup .panel{text-align:center}
-  .sup svg{width:72px;height:72px}
-  footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;transition:transform .3s;opacity:0}
-  .toast.show{transform:translateX(-50%);opacity:1}
-  .funbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
-  .thermo{margin:14px 0 4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px}
-  .thermo .bar{height:14px}
-  .thermo .bar i{background:linear-gradient(90deg,#2eaa5e,#f2b705,#d64541)}
-  .heart{position:fixed;bottom:20px;font-size:26px;pointer-events:none;animation:floatUp 2.6s ease-out forwards;z-index:50}
-  @keyframes floatUp{to{transform:translateY(-70vh) rotate(20deg);opacity:0}}
-  .deco{font-size:15px;margin-top:2px}
+  .goal-note{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+
+  /* ---------- care panel ---------- */
+  .care{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:22px;
+    box-shadow:0 2px 12px rgba(90,50,10,.05)}
+  .care h2{margin-top:0}
+  .funbar{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+  .care-counters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .pill{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 16px;font-size:15px}
+  .thermo{border-top:1px dashed var(--line);padding-top:14px}
+  .thermo-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .thermo .bar{height:14px;margin-top:0}
+  .thermo .bar i{background:linear-gradient(90deg,#2eaa5e,#f2b705,#d64541);transition:width .8s}
+  [dir=rtl] .thermo .bar i{background:linear-gradient(270deg,#2eaa5e,#f2b705,#d64541)}
+  .thermo-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
+
+  /* ---------- culture filter ---------- */
+  .cultures{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .culture-card{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;
+    background:#fff;border:1px solid var(--line);border-top:5px solid var(--line);border-radius:20px;
+    padding:16px 10px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(90,50,10,.05)}
+  .culture-card svg{width:56px;height:56px}
+  .culture-card .cname{font-weight:700;font-size:16px}
+  .culture-card .cdesc{color:var(--muted);font-size:12.5px;line-height:1.35}
+  .culture-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset,0 6px 18px rgba(90,50,10,.10)}
+  .legend-note{color:var(--muted);font-size:14px;margin:16px 0 10px}
+
+  /* ---------- grandma cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--line);border-radius:20px;
+    padding:16px 12px 14px;text-align:center;box-shadow:0 2px 10px rgba(90,50,10,.06);
+    cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(90,50,10,.11)}
+  .card svg{width:80px;height:80px}
+  .card .name{font-weight:700;font-size:17px;margin-top:4px}
+  .card .trad{font-size:13px;font-weight:600}
+  .status-pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:600;margin-top:8px}
+  .st-worrying{background:#fdf0e2;color:#9a4a12}
+  .st-very{background:#fde3e0;color:#a3271f}
+  .st-baking{background:#e9f6ec;color:#1c7a43}
+  .st-dozing{background:#eef0f6;color:#55607a}
+  .card .worry{font-size:13px;color:var(--muted);margin-top:8px;min-height:3.6em;line-height:1.35}
+  .card .deco{font-size:15px;margin-top:4px;color:var(--muted)}
+  .card .deco .item{font-size:19px}
   .pulse{display:inline-block;animation:pulse 1.2s infinite}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+  .scarf{height:7px;background:#f3e7d7;border-radius:999px;overflow:hidden;margin:8px 10px 2px}
+  .scarf i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--accent) 0 8px,#f2b705 8px 16px);transition:width .8s}
+  .scarf-label{font-size:11.5px;color:var(--muted)}
+
+  /* ---------- panels, feed, intentions ---------- */
+  .cols{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:820px){.cols{grid-template-columns:1fr 1fr;gap:22px}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 18px;
+    box-shadow:0 2px 10px rgba(90,50,10,.05)}
+  .feed{list-style:none;margin:0;padding:0;max-height:440px;overflow:auto}
+  .feed li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f6ead9;font-size:14px;align-items:flex-start}
+  .feed li:last-child{border-bottom:0}
+  .feed svg{width:34px;height:34px;flex:0 0 auto}
+  .feed .ftime{color:var(--muted);font-size:12px;white-space:nowrap;margin-inline-start:auto}
+  .intent-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f6ead9}
+  .intent-row:last-child{border-bottom:0}
+  .intent-row .txt{flex:1;font-size:15px}
+  .intent-row .w{color:var(--muted);font-size:13px;white-space:nowrap}
+  form.add{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  form.add input[type=text]{flex:1;min-width:170px;border:1px solid var(--line);border-radius:999px;
+    padding:10px 16px;font-size:15px;background:#fff;color:var(--ink)}
+  form.add select{border:1px solid var(--line);border-radius:999px;padding:10px;background:#fff;color:var(--ink)}
+
+  /* ---------- head grandmas ---------- */
+  .sup{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .sup .panel{text-align:center;border-top:5px solid var(--line)}
+  .sup svg{width:76px;height:76px}
+  .sup .name{font-weight:700;font-size:16px}
+  .sup .strad{color:var(--muted);font-size:13px}
+  .sup p{color:var(--muted);font-size:14px;margin:8px 0}
+  footer{color:var(--muted);font-size:13px;margin-top:40px;text-align:center}
+
+  /* ---------- toasts and hearts ---------- */
+  .toasts{position:fixed;inset-inline:12px;bottom:14px;z-index:60;display:flex;flex-direction:column;
+    gap:10px;align-items:center;pointer-events:none}
+  .toast-card{pointer-events:auto;display:flex;gap:12px;align-items:flex-start;background:#fff;color:var(--ink);
+    border:1px solid var(--line);border-radius:20px;padding:13px 16px;max-width:460px;width:100%;
+    box-shadow:0 10px 30px rgba(90,50,10,.18);animation:toastIn .3s ease-out}
+  .toast-card svg{width:44px;height:44px;flex:0 0 auto}
+  .toast-card .ttext{flex:1;font-size:15px;line-height:1.4}
+  .toast-card .close{border:0;background:transparent;color:var(--muted);font-size:17px;cursor:pointer;padding:0 2px}
+  @keyframes toastIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+  .heart{position:fixed;bottom:24px;font-size:26px;pointer-events:none;z-index:70;
+    animation:floatUp 2.6s ease-out forwards}
+  @keyframes floatUp{to{transform:translateY(-72vh) rotate(20deg);opacity:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <span class="snow" style="top:64px;inset-inline-start:46%">❄</span>
+    <span class="snow" style="top:120px;inset-inline-start:62%">❄</span>
+    <span class="snow" style="bottom:26px;inset-inline-end:8%">❄</span>
     <div class="langrow"><span data-i18n="langLabel">Язык</span>
-      <span class="langsw"><button data-lang="ru">Русский</button><button data-lang="he">עברית</button><button data-lang="en">English</button></span>
+      <span class="langsw">
+        <button data-lang="ru">Русский</button><button data-lang="he">עברית</button><button data-lang="en">English</button>
+      </span>
     </div>
     <h1 data-i18n="title">25 нейро-бабушек</h1>
     <p class="sub" data-i18n="subtitle">Переживают, как все бабушки: поела ли ты, где твои пирожки, шапка и тёплые носки.</p>
     <div class="avatars" id="headAvatars"></div>
     <div class="cultures-note" data-i18n="culturesNote">Пять культур - по пять бабушек в каждой</div>
     <div class="headbtns">
-      <button class="btn" id="notifyBtn">🔔 Уведомления</button>
+      <button class="btn" id="notifyBtn">🔔 <span data-i18n="notify">Уведомления</span><span class="badge" id="unreadBadge" hidden>0</span></button>
+      <button class="btn primary" id="shareBtn" data-i18n="share">Поделиться</button>
       <button class="btn" id="pauseBtn">Накормить всех бабушек</button>
-      <button class="btn primary" id="shareBtn">Поделиться</button>
     </div>
   </header>
 
-  <div class="funbar">
-    <button class="btn primary" id="ateBtn">🍽️ Я поела</button>
-    <button class="btn" id="hugBtn">🤗 Обнять бабушку</button>
-    <button class="btn" id="pieBtn">🥟 Съесть пирожок</button>
-    <span class="btn" style="cursor:default">🥟 Пирожков напекли: <b id="pieCount">0</b></span>
-    <span class="btn" style="cursor:default">🤗 Обнимашек: <b id="hugCount">0</b></span>
-  </div>
-  <div class="thermo"><b>🌡️ Термометр переживаний:</b> <span id="thermoLabel">спокойны</span>
-    <div class="bar"><i id="thermoBar" style="width:20%"></i></div>
-  </div>
+  <section class="notify-panel" id="notifyPanel" aria-live="polite">
+    <h3 data-i18n="notifyTitle">Уведомления о переживаниях</h3>
+    <p class="note" data-i18n="notifyNote">Уведомления работают, пока сайт открыт.</p>
+    <ul class="notify-list" id="notifyList"></ul>
+    <div class="notify-controls">
+      <label class="switch"><input type="checkbox" id="notifyToggle"> <span data-i18n="notifyPopups">Всплывающие уведомления</span></label>
+      <span class="modes">
+        <label><input type="radio" name="notifyMode" value="all"> <span data-i18n="modeAll">Все переживания</span></label>
+        <label><input type="radio" name="notifyMode" value="calls"> <span data-i18n="modeCalls">Только звонки «ты поела?»</span></label>
+      </span>
+      <button class="btn small" id="notifyTest" data-i18n="notifyTest">Проверить уведомление</button>
+    </div>
+  </section>
+
   <section class="stats">
-    <div class="stat"><b id="todayCount">0</b><span data-i18n="today">пожеланий сегодня · цель 250</span><div class="bar"><i id="goalBar"></i></div></div>
-    <div class="stat"><b id="totalCount">0</b><span data-i18n="total">пожеланий всего</span></div>
+    <div class="stat"><b class="hot" id="todayCount">0</b><span data-i18n="todayOf">переживаний сегодня из 250</span>
+      <div class="bar"><i id="goalBar"></i></div></div>
+    <div class="stat"><b id="totalCount">0</b><span data-i18n="total">всего переживаний</span></div>
     <div class="stat"><b id="activeCount">25</b><span data-i18n="shift">на смене сейчас</span></div>
-    <div class="stat"><b id="confCount">0</b><span data-i18n="worried">сильно переживают</span></div>
+    <div class="stat"><b id="veryCount">0</b><span data-i18n="veryWorried">очень переживают</span></div>
+  </section>
+  <div class="goal-note" id="goalNote"></div>
+
+  <section class="care">
+    <h2 data-i18n="careTitle">Как успокоить бабушек</h2>
+    <p class="h2sub" data-i18n="careSub">Три проверенных способа. Работают ненадолго, но с любовью.</p>
+    <div class="funbar">
+      <button class="btn primary" id="ateBtn">🍽️ <span data-i18n="ate">Я поела</span></button>
+      <button class="btn" id="hugBtn">🤗 <span data-i18n="hug">Обнять бабушку</span></button>
+      <button class="btn" id="pieBtn">🥟 <span data-i18n="eatPie">Съесть пирожок</span></button>
+    </div>
+    <div class="care-counters">
+      <span class="pill">❤️ <span data-i18n="heartsGiven">Сердечек подарено</span>: <b id="heartCount">0</b></span>
+      <span class="pill">🤗 <span data-i18n="hugsToday">Обнимашек сегодня</span>: <b id="hugCount">0</b></span>
+      <span class="pill">🥟 <span data-i18n="piesBaked">Пирожков напекли сегодня</span>: <b id="pieCount">0</b></span>
+    </div>
+    <div class="thermo">
+      <div class="thermo-head"><b>🌡️ <span data-i18n="thermoTitle">Термометр переживаний</span></b>
+        <span id="thermoLabel"></span></div>
+      <div class="bar"><i id="thermoBar" style="width:40%"></i></div>
+      <div class="thermo-scale"><span data-i18n="thermoCalm">спокойны</span><span data-i18n="thermoMid">переживают</span><span data-i18n="thermoMax">звонят маме</span></div>
+    </div>
   </section>
 
   <h2 data-i18n="who">Кто есть кто - по платочкам</h2>
-  <div class="legend" id="legend"></div>
-
+  <p class="h2sub" data-i18n="whoSub">Нажми на культуру, чтобы оставить только её бабушек.</p>
+  <div class="cultures" id="cultures"></div>
+  <p class="legend-note" data-i18n="mittensNote">🧤 Варежки на резинке - у тех, кто прямо сейчас переживает за твою одежду. Нажми на бабушку, чтобы подарить ей сердечко.</p>
   <div class="grid" id="grid"></div>
 
   <div class="cols">
     <section>
-      <h2 data-i18n="feed">Живая лента</h2>
+      <h2 data-i18n="feed">Живая лента переживаний</h2>
+      <p class="h2sub" data-i18n="feedSub">Свежие переживания появляются сами, примерно каждые 4 секунды.</p>
       <div class="panel"><ul class="feed" id="feed"></ul></div>
     </section>
     <section>
-      <h2 data-i18n="intentions">Намерения</h2>
+      <h2 data-i18n="intentions">О чём переживают бабушки</h2>
+      <p class="h2sub" data-i18n="intentionsSub">Вес - как часто бабушки возвращаются к этой теме.</p>
       <div class="panel">
         <div id="intentions"></div>
         <form class="add" id="addForm">
-          <input type="text" id="newIntent" placeholder="Новое намерение…" maxlength="120" required>
-          <select id="newWeight" title="Вес">
-            <option value="1">вес 1</option><option value="2">вес 2</option>
-            <option value="3" selected>вес 3</option><option value="4">вес 4</option><option value="5">вес 5</option>
-          </select>
+          <input type="text" id="newIntent" maxlength="120" required>
+          <select id="newWeight"></select>
           <button class="btn primary" type="submit" data-i18n="add">Добавить</button>
         </form>
       </div>
@@ -145,28 +267,28 @@
   </div>
 
   <h2 data-i18n="heads">Главные бабушки</h2>
-  <p class="sub" data-i18n="headsSub">Они следят, чтобы пожеланий хватило и никто не дремал.</p>
+  <p class="h2sub" data-i18n="headsSub">Они следят, чтобы переживаний хватило и никто не дремал без дела.</p>
   <div class="sup" id="supervisors"></div>
-  <p style="text-align:center;margin-top:16px">
-    <button class="btn" id="hallucBtn" data-i18n="dozed">Кто-то задремал</button>
+  <p style="text-align:center;margin-top:18px">
+    <button class="btn" id="dozeBtn" data-i18n="dozed">Кто-то задремал</button>
   </p>
 
   <footer data-i18n="footer">Нейро-бабушки - ИИ-агенты. Сайт развлекательный; здоровья и долгих лет - по-настоящему.</footer>
 </div>
-<div class="toast" id="toast"></div>
-
+<div class="toasts" id="toasts"></div>
 <script>
 "use strict";
+/* ================= data ================= */
 const TRADITIONS = [
-  {id:"jewish", name:"Еврейские", supervisor:"Главная баба Роза", color:"#2f5fd0",
+  {id:"jewish", name:"Еврейские", supervisor:"Главная баба Роза", color:"#2f5fd0", food:"пирожки",
    names:["Баба Роза","Баба Сара","Баба Циля","Баба Фира","Баба Хана"]},
-  {id:"russian", name:"Русские", supervisor:"Главная баба Зина", color:"#a63d40",
+  {id:"russian", name:"Русские", supervisor:"Главная баба Зина", color:"#a63d40", food:"пирожки",
    names:["Баба Зина","Баба Люся","Баба Валя","Баба Нина","Баба Галя"]},
-  {id:"italian", name:"Итальянские", supervisor:"Nonna Maria", color:"#2eaa5e",
+  {id:"italian", name:"Итальянские", supervisor:"Nonna Maria", color:"#2eaa5e", food:"кальцоне",
    names:["Nonna Maria","Nonna Rosa","Nonna Lucia","Nonna Giulia","Nonna Anna"]},
-  {id:"japanese", name:"Японские", supervisor:"Баба Юки", color:"#e07a1f",
+  {id:"japanese", name:"Японские", supervisor:"Баба Юки", color:"#e07a1f", food:"онигири",
    names:["Баба Юки","Баба Ханако","Баба Сакура","Баба Мэй","Баба Акико"]},
-  {id:"georgian", name:"Грузинские", supervisor:"Баба Нино", color:"#7c4dbd",
+  {id:"georgian", name:"Грузинские", supervisor:"Баба Нино", color:"#7c4dbd", food:"кубдари",
    names:["Баба Нино","Баба Тамара","Баба Кетеван","Баба Лали","Баба Манана"]},
 ];
 const DEFAULT_INTENTIONS = [
@@ -177,8 +299,231 @@ const DEFAULT_INTENTIONS = [
 ];
 const GOAL = 250;
 
-function hatSVG(tradId, big){
-  const face = `<circle cx="32" cy="40" r="17" fill="#f6e3c8"/><circle cx="26" cy="40" r="2" fill="#333"/><circle cx="38" cy="40" r="2" fill="#333"/><path d="M26 48q6 5 12 0" stroke="#333" fill="none" stroke-width="2" stroke-linecap="round"/>`;
+const I18N = {
+ru:{
+  title:"25 нейро-бабушек", langLabel:"Язык",
+  subtitle:"Переживают, как все бабушки: поела ли ты, где твои пирожки, шапка и тёплые носки.",
+  culturesNote:"Пять культур - по пять бабушек в каждой",
+  notify:"Уведомления", share:"Поделиться", pause:"Накормить всех бабушек", resume:"Вернуть бабушек к переживаниям",
+  notifyTitle:"Уведомления о переживаниях", notifyNote:"Уведомления работают, пока сайт открыт.",
+  notifyPopups:"Всплывающие уведомления", modeAll:"Все переживания", modeCalls:"Только звонки «ты поела?»",
+  notifyTest:"Проверить уведомление", isNew:"новое", notifyEmpty:"Пока тихо. Бабушки только разминаются.",
+  testWorry:"Проверка связи! Ты поела? Шапку надела?",
+  todayOf:"переживаний сегодня из 250", total:"всего переживаний", shift:"на смене сейчас",
+  veryWorried:"очень переживают", goalDone:"Норма дня выполнена. Бабушки гордятся и всё равно переживают.",
+  goalLeft:n=>"До нормы дня осталось переживаний: "+n,
+  careTitle:"Как успокоить бабушек", careSub:"Три проверенных способа. Работают ненадолго, но с любовью.",
+  ate:"Я поела", hug:"Обнять бабушку", eatPie:"Съесть пирожок",
+  heartsGiven:"Сердечек подарено", hugsToday:"Обнимашек сегодня", piesBaked:"Пирожков напекли сегодня",
+  thermoTitle:"Термометр переживаний", thermoCalm:"спокойны", thermoMid:"переживают", thermoMax:"звонят маме",
+  thermoNowCalm:"бабушки спокойны, ты поела", thermoNowMid:"переживают по расписанию",
+  thermoNowHigh:"переживают сильно, шапку надела?", thermoNowMax:"почти звонят маме",
+  who:"Кто есть кто - по платочкам", whoSub:"Нажми на культуру, чтобы оставить только её бабушек.",
+  all:"Все 25", allDesc:"Все культуры сразу, вся смена переживаний",
+  mittensNote:"🧤 Варежки на резинке - у тех, кто прямо сейчас переживает за твою одежду. Нажми на бабушку, чтобы подарить ей сердечко.",
+  feed:"Живая лента переживаний", feedSub:"Свежие переживания появляются сами, примерно каждые 4 секунды.",
+  intentions:"О чём переживают бабушки", intentionsSub:"Вес - как часто бабушки возвращаются к этой теме.",
+  add:"Добавить", weight:"вес", on:"Вкл", off:"Выкл", placeholder:"Новое намерение…",
+  noIntentions:"Намерений нет - бабушки в растерянности.", deleteLabel:"Удалить",
+  heads:"Главные бабушки", headsSub:"Они следят, чтобы переживаний хватило и никто не дремал без дела.",
+  charges:"подопечных", hugAll:"Обнять всех", dozed:"Кто-то задремал",
+  worryingList:"Очень переживают: ", hugUrgent:". Срочно обнять.",
+  allFed:"Все переживают по расписанию, все накормлены. Порядок.",
+  footer:"Нейро-бабушки - ИИ-агенты. Сайт развлекательный; здоровья и долгих лет - по-настоящему.",
+  worriesVerb:"переживает",
+  stWorrying:"переживает", stVery:"очень переживает", stBaking:"печёт от переживаний", stDozing:"дремлет, но переживает",
+  itemNotebook:"тетрадка переживаний", itemPhone:"телефон наготове", itemPies:"пирожки на подходе",
+  itemTea:"чай для нервов", itemMittens:"варежки на резинке", itemKnitting:"вяжет шарфик",
+  scarfLabel:p=>"Шарфик готов на "+p+"%",
+  lunch:"Бабушки вышли на обеденный перерыв и едят пирожки. Пока что они почти не переживают.",
+  backToWork:"Обед окончен. Бабушки вернулись к переживаниям с новыми силами.",
+  ateToast:"Фух! Поела! Все 25 бабушек выдохнули. Спокойны на 5 минут ❤️",
+  hugToast:n=>n+" обнимает: тёплая ты моя, поешь и отдохни 🤗",
+  pieToast:"Пирожок съеден - бабушки счастливы и пекут ещё 🥟",
+  heartToast:n=>n+" получила сердечко ❤️",
+  huggedToast:"Обняты. Забота продолжается 👵",
+  intentAdded:"Бабушки приняли к сведению 👵",
+  dozeFeed:(n,sup)=>"задремала и переживает во сне: ты поела? Шапку надела? "+sup+" уже идёт проверять.",
+  shareText:"У меня 25 нейро-бабушек переживают за меня день и ночь 👵",
+  linkCopied:"Ссылка скопирована", copyManual:"Скопируй ссылку из адресной строки",
+  noPermission:"Браузер не дал разрешение - переживания будут всплывать на сайте 👵",
+  notifyOnToast:"Бабушки будут переживать вслух каждые 3 минуты 👵",
+  notifyOffToast:"Всплывающие переживания выключены. Бабушки переживают молча.",
+},
+he:{
+  title:"25 סבתות נוירו", langLabel:"שפה",
+  subtitle:"הן דואגות, כמו כל הסבתות: אכלת, איפה הפירושקי, הכובע והגרביים החמים.",
+  culturesNote:"חמש תרבויות - חמש סבתות בכל אחת",
+  notify:"התראות", share:"שיתוף", pause:"להאכיל את כל הסבתות", resume:"להחזיר את הסבתות לדאגות",
+  notifyTitle:"התראות על דאגות", notifyNote:"ההתראות עובדות כל עוד האתר פתוח.",
+  notifyPopups:"התראות קופצות", modeAll:"כל הדאגות", modeCalls:"רק שיחות ״אכלת?״",
+  notifyTest:"לבדוק התראה", isNew:"חדש", notifyEmpty:"שקט בינתיים. הסבתות רק מתחממות.",
+  testWorry:"בדיקת קשר! אכלת? שמת כובע?",
+  todayOf:"דאגות היום מתוך 250", total:"דאגות בסך הכול", shift:"במשמרת עכשיו",
+  veryWorried:"דואגות מאוד", goalDone:"המכסה היומית הושלמה. הסבתות גאות ועדיין דואגות.",
+  goalLeft:n=>"נשארו עוד "+n+" דאגות עד המכסה היומית",
+  careTitle:"איך להרגיע את הסבתות", careSub:"שלוש דרכים בדוקות. עובדות לזמן קצר, אבל באהבה.",
+  ate:"אכלתי", hug:"לחבק סבתא", eatPie:"לאכול פירושקי",
+  heartsGiven:"לבבות שניתנו", hugsToday:"חיבוקים היום", piesBaked:"פירושקי שנאפו היום",
+  thermoTitle:"מדחום הדאגות", thermoCalm:"רגועות", thermoMid:"דואגות", thermoMax:"מתקשרות לאמא",
+  thermoNowCalm:"הסבתות רגועות, אכלת", thermoNowMid:"דואגות לפי הלו״ז",
+  thermoNowHigh:"דואגות מאוד, שמת כובע?", thermoNowMax:"כמעט מתקשרות לאמא",
+  who:"מי זאת מי - לפי המטפחת", whoSub:"לחצי על תרבות כדי להשאיר רק את הסבתות שלה.",
+  all:"כולן 25", allDesc:"כל התרבויות יחד, כל משמרת הדאגות",
+  mittensNote:"🧤 כפפות על גומי - אצל מי שדואגת עכשיו לבגדים שלך. לחצי על סבתא כדי לתת לה לב.",
+  feed:"רצף הדאגות החי", feedSub:"דאגות חדשות מופיעות לבד, בערך כל 4 שניות.",
+  intentions:"על מה הסבתות דואגות", intentionsSub:"המשקל - כמה פעמים הסבתות חוזרות לנושא.",
+  add:"הוספה", weight:"משקל", on:"הפעלה", off:"כיבוי", placeholder:"כוונה חדשה…",
+  noIntentions:"אין כוונות - הסבתות מבולבלות.", deleteLabel:"מחיקה",
+  heads:"הסבתות הראשיות", headsSub:"הן דואגות שיהיו מספיק דאגות ואף אחת לא תנמנם סתם.",
+  charges:"בטיפולן", hugAll:"לחבק את כולן", dozed:"מישהי נמנמה",
+  worryingList:"דואגות מאוד: ", hugUrgent:". לחבק מיד.",
+  allFed:"כולן דואגות לפי הלו״ז וכולן שבעות. הכול בסדר.",
+  footer:"סבתות הנוירו הן סוכנות בינה מלאכותית. האתר לבידור; הבריאות והחיים הארוכים - באמת.",
+  worriesVerb:"דואגת",
+  stWorrying:"דואגת", stVery:"דואגת מאוד", stBaking:"אופה מרוב דאגה", stDozing:"מנמנמת, אבל דואגת",
+  itemNotebook:"מחברת דאגות", itemPhone:"טלפון מוכן", itemPies:"פירושקי בדרך",
+  itemTea:"תה לעצבים", itemMittens:"כפפות על גומי", itemKnitting:"סורגת צעיף",
+  scarfLabel:p=>"הצעיף מוכן ב־"+p+"%",
+  lunch:"הסבתות יצאו להפסקת צהריים ואוכלות פירושקי. בינתיים הן כמעט לא דואגות.",
+  backToWork:"הפסקת הצהריים נגמרה. הסבתות חזרו לדאוג בכוחות מחודשים.",
+  ateToast:"אוף! אכלת! כל 25 הסבתות נרגעו. שקט לחמש דקות ❤️",
+  hugToast:n=>n+" מחבקת: יקרה שלי, תאכלי ותנוחי 🤗",
+  pieToast:"הפירושקי נאכל - הסבתות מאושרות ואופות עוד 🥟",
+  heartToast:n=>n+" קיבלה לב ❤️",
+  huggedToast:"חובקו. הדאגה נמשכת 👵",
+  intentAdded:"הסבתות רשמו לפניהן 👵",
+  dozeFeed:(n,sup)=>"נמנמה ודואגת מתוך שינה: אכלת? שמת כובע? "+sup+" כבר באה לבדוק.",
+  shareText:"יש לי 25 סבתות נוירו שדואגות לי יום ולילה 👵",
+  linkCopied:"הקישור הועתק", copyManual:"העתיקי את הקישור משורת הכתובת",
+  noPermission:"הדפדפן לא נתן אישור - הדאגות יקפצו באתר 👵",
+  notifyOnToast:"הסבתות ידאגו בקול כל 3 דקות 👵",
+  notifyOffToast:"הדאגות הקופצות כבויות. הסבתות דואגות בשקט.",
+},
+en:{
+  title:"25 Neuro-Grandmas", langLabel:"Language",
+  subtitle:"They worry, like all grandmas: did you eat, where are your pirozhki, hat and warm socks.",
+  culturesNote:"Five cultures - five grandmas in each",
+  notify:"Notifications", share:"Share", pause:"Feed all grandmas", resume:"Back to worrying",
+  notifyTitle:"Worry notifications", notifyNote:"Notifications work while the site is open.",
+  notifyPopups:"Pop-up notifications", modeAll:"All worries", modeCalls:"Only \"did you eat?\" calls",
+  notifyTest:"Test notification", isNew:"new", notifyEmpty:"Quiet for now. The grandmas are just warming up.",
+  testWorry:"Connection check! Did you eat? Hat on?",
+  todayOf:"worries today of 250", total:"total worries", shift:"on shift now",
+  veryWorried:"very worried", goalDone:"Daily goal done. The grandmas are proud and still worried.",
+  goalLeft:n=>n+" worries left to reach the daily goal",
+  careTitle:"How to calm the grandmas", careSub:"Three proven ways. They work briefly, but with love.",
+  ate:"I ate", hug:"Hug a grandma", eatPie:"Eat a pirozhok",
+  heartsGiven:"Hearts given", hugsToday:"Hugs today", piesBaked:"Pirozhki baked today",
+  thermoTitle:"Worry thermometer", thermoCalm:"calm", thermoMid:"worried", thermoMax:"calling mom",
+  thermoNowCalm:"grandmas are calm, you ate", thermoNowMid:"worrying on schedule",
+  thermoNowHigh:"very worried, hat on?", thermoNowMax:"almost calling mom",
+  who:"Who is who - by headscarf", whoSub:"Tap a culture to keep only its grandmas.",
+  all:"All 25", allDesc:"All cultures together, the whole worry shift",
+  mittensNote:"🧤 Mittens on a string - on whoever is worrying about your clothes right now. Tap a grandma to give her a heart.",
+  feed:"Live worry feed", feedSub:"Fresh worries appear on their own, about every 4 seconds.",
+  intentions:"What grandmas worry about", intentionsSub:"Weight - how often grandmas come back to the topic.",
+  add:"Add", weight:"weight", on:"On", off:"Off", placeholder:"New intention…",
+  noIntentions:"No intentions - the grandmas are confused.", deleteLabel:"Delete",
+  heads:"Head grandmas", headsSub:"They make sure there is enough worrying and nobody dozes off for nothing.",
+  charges:"in her care", hugAll:"Hug everyone", dozed:"Someone dozed off",
+  worryingList:"Very worried: ", hugUrgent:". Hug urgently.",
+  allFed:"Everyone worries on schedule, everyone is fed. All good.",
+  footer:"Neuro-grandmas are AI agents. The site is for fun; the health and long life are for real.",
+  worriesVerb:"is worried",
+  stWorrying:"is worried", stVery:"is very worried", stBaking:"baking from worry", stDozing:"dozing, but worried",
+  itemNotebook:"worry notebook", itemPhone:"phone at the ready", itemPies:"pirozhki incoming",
+  itemTea:"tea for the nerves", itemMittens:"mittens on a string", itemKnitting:"knitting a scarf",
+  scarfLabel:p=>"Scarf is "+p+"% done",
+  lunch:"The grandmas went on a lunch break and are eating pirozhki. For now they barely worry.",
+  backToWork:"Lunch is over. The grandmas are back to worrying with fresh strength.",
+  ateToast:"Phew! She ate! All 25 grandmas exhaled. Calm for 5 minutes ❤️",
+  hugToast:n=>n+" hugs you: my dear, eat something and rest 🤗",
+  pieToast:"Pirozhok eaten - the grandmas are happy and baking more 🥟",
+  heartToast:n=>n+" got a heart ❤️",
+  huggedToast:"Hugged. The caring continues 👵",
+  intentAdded:"The grandmas took note 👵",
+  dozeFeed:(n,sup)=>"dozed off and worries in her sleep: did you eat? Hat on? "+sup+" is already coming to check.",
+  shareText:"I have 25 neuro-grandmas worrying about me day and night 👵",
+  linkCopied:"Link copied", copyManual:"Copy the link from the address bar",
+  noPermission:"The browser gave no permission - worries will pop up on the site 👵",
+  notifyOnToast:"The grandmas will worry out loud every 3 minutes 👵",
+  notifyOffToast:"Pop-up worries are off. The grandmas worry quietly.",
+}};
+
+const TRAD_I18N = {
+  he:{
+    jewish:{name:"יהודיות",supervisor:"סבתא רוזה הראשית",food:"פירושקי",desc:"מטפחת כחולה עם נקודה לבנה",
+      names:["סבתא רוזה","סבתא שרה","סבתא צילה","סבתא פירה","סבתא חנה"]},
+    russian:{name:"רוסיות",supervisor:"סבתא זינה הראשית",food:"פירושקי",desc:"מטפחת אדומה עם נקודות לבנות",
+      names:["סבתא זינה","סבתא לוסיה","סבתא וליה","סבתא נינה","סבתא גליה"]},
+    italian:{name:"איטלקיות",supervisor:"נונה מריה",food:"קלצונה",desc:"מטפחת בשלושה צבעים ועגילי זהב",
+      names:["נונה מריה","נונה רוזה","נונה לוצ׳יה","נונה ג׳וליה","נונה אנה"]},
+    japanese:{name:"יפניות",supervisor:"סבתא יוקי",food:"אוניגירי",desc:"פקעת לבנה עם פרח ורוד",
+      names:["סבתא יוקי","סבתא הנאקו","סבתא סקורה","סבתא מיי","סבתא אקיקו"]},
+    georgian:{name:"גאורגיות",supervisor:"סבתא נינו",food:"קובדארי",desc:"מטפחת סגולה עם פס לבן",
+      names:["סבתא נינו","סבתא תמרה","סבתא קטוואן","סבתא לאלי","סבתא מננה"]},
+  },
+  en:{
+    jewish:{name:"Jewish",supervisor:"Head Baba Rosa",food:"pirozhki",desc:"Blue headscarf with a white dot",
+      names:["Baba Rosa","Baba Sara","Baba Tsilya","Baba Fira","Baba Hana"]},
+    russian:{name:"Russian",supervisor:"Head Baba Zina",food:"pirozhki",desc:"Red headscarf with white dots",
+      names:["Baba Zina","Baba Lyusya","Baba Valya","Baba Nina","Baba Galya"]},
+    italian:{name:"Italian",supervisor:"Nonna Maria",food:"calzone",desc:"Tricolor headscarf and gold earrings",
+      names:["Nonna Maria","Nonna Rosa","Nonna Lucia","Nonna Giulia","Nonna Anna"]},
+    japanese:{name:"Japanese",supervisor:"Baba Yuki",food:"onigiri",desc:"White bun with a pink flower",
+      names:["Baba Yuki","Baba Hanako","Baba Sakura","Baba Mei","Baba Akiko"]},
+    georgian:{name:"Georgian",supervisor:"Baba Nino",food:"kubdari",desc:"Purple headscarf with a white stripe",
+      names:["Baba Nino","Baba Tamara","Baba Ketevan","Baba Lali","Baba Manana"]},
+  },
+};
+const TRAD_DESC_RU = {
+  jewish:"Синий платочек с белой точкой", russian:"Красный платочек в белый горошек",
+  italian:"Платочек-триколор и золотые серёжки", japanese:"Белый пучок с розовым цветком",
+  georgian:"Фиолетовый платочек с белой полосой",
+};
+const INTENT_I18N = {
+  "Здоровье и долгие годы жизни":{he:"בריאות וחיים ארוכים",en:"Health and long life"},
+  "Оффер мечты: Data Scientist / ML / AI Engineer":{he:"הצעת העבודה מהחלומות: Data Scientist / ML / AI Engineer",en:"Dream offer: Data Scientist / ML / AI Engineer"},
+  "Приложения проходят ревью в App Store и Google Play":{he:"האפליקציות עוברות ביקורת ב־App Store וב־Google Play",en:"Apps pass App Store and Google Play review"},
+  "Крепкий сон и восстановление":{he:"שינה עמוקה והתאוששות",en:"Deep sleep and recovery"},
+};
+
+/* Worry pool: topic + call flag (a "did you eat?" style call) + text per language.
+   {food} is replaced with the culture's own pastry. */
+const WORRIES = [
+  {topic:"food", call:true, ru:"Ты поела? А шапку надела?", he:"אכלת? ומה עם הכובע?", en:"Did you eat? And the hat?"},
+  {topic:"food", call:true, ru:"Суп ела? А второе? А компот?", he:"אכלת מרק? ומנה עיקרית? וקומפוט?", en:"Did you eat soup? And a main course? And compote?"},
+  {topic:"food", call:true, ru:"Воды попила? И поешь нормально.", he:"שתית מים? ותאכלי כמו שצריך.", en:"Did you drink water? And eat properly."},
+  {topic:"food", call:false, ru:"Холодильник не пустой? Что там вообще есть?", he:"המקרר לא ריק? מה יש שם בכלל?", en:"Is the fridge empty? What is even in there?"},
+  {topic:"pirozhki", call:false, ru:"Напекла гору {food}, стынут! Завернуть с собой?", he:"אפיתי הר של {food}, הם מתקררים! לארוז לך?", en:"I baked a mountain of {food}, they are getting cold! Wrap some to go?"},
+  {topic:"pirozhki", call:false, ru:"{food} с тремя начинками готовы. Ты где?", he:"ה{food} עם שלושה מילויים מוכנים. איפה את?", en:"The {food} with three fillings are ready. Where are you?"},
+  {topic:"pirozhki", call:true, ru:"Ты {food} ела? Я для кого пекла?", he:"אכלת את ה{food}? בשביל מי אפיתי?", en:"Did you eat the {food}? Who did I bake for?"},
+  {topic:"clothes", call:false, ru:"Куртку застегнула? Ветер же!", he:"המעיל סגור? יש רוח!", en:"Coat zipped? It is windy!"},
+  {topic:"clothes", call:false, ru:"Шарф где? Горло простудишь.", he:"איפה הצעיף? תצטנני.", en:"Where is your scarf? You will catch cold."},
+  {topic:"clothes", call:false, ru:"Шапку на уши натянула? А тёплые носки?", he:"הכובע על האוזניים? וגרביים חמים?", en:"Hat over your ears? And warm socks?"},
+  {topic:"clothes", call:false, ru:"Оделась тепло? Обувь не промокнет?", he:"התלבשת חם? הנעליים לא יירטבו?", en:"Dressed warmly? Will your shoes stay dry?"},
+  {topic:"clothes", call:false, ru:"Тапочки надень, пол холодный.", he:"שימי נעלי בית, הרצפה קרה.", en:"Slippers on, the floor is cold."},
+  {topic:"sleep", call:false, ru:"Сколько ты спала? Бабушки считают.", he:"כמה ישנת? הסבתות סופרות.", en:"How much did you sleep? The grandmas are counting."},
+  {topic:"sleep", call:false, ru:"Отдохни немного, мы переживаем.", he:"תנוחי קצת, אנחנו דואגות.", en:"Rest a little, we are worried."},
+  {topic:"health", call:false, ru:"Спина прямая? Не сутулься.", he:"הגב ישר? אל תתכופפי.", en:"Back straight? Do not slouch."},
+  {topic:"health", call:false, ru:"Глаза от телефона отдохнули? Посмотри в окно.", he:"העיניים נחו מהטלפון? תסתכלי בחלון.", en:"Did your eyes rest from the phone? Look out the window."},
+  {topic:"health", call:false, ru:"Витамины пила? А давление мерила?", he:"לקחת ויטמינים? ומדדת לחץ דם?", en:"Did you take vitamins? And measure your blood pressure?"},
+  {topic:"life", call:false, ru:"Маме позвонила? Она тоже переживает.", he:"התקשרת לאמא? היא גם דואגת.", en:"Did you call mom? She worries too."},
+  {topic:"life", call:false, ru:"Деньги на месте? Документы не забыла?", he:"הכסף במקום? לא שכחת מסמכים?", en:"Is your money safe? Did you forget any documents?"},
+  {topic:"life", call:false, ru:"Домой поздно не возвращайся, мы переживаем.", he:"אל תחזרי הביתה מאוחר, אנחנו דואגות.", en:"Do not come home late, we are worried."},
+  {topic:"life", call:false, ru:"Зонтик взяла? Дождь обещали.", he:"לקחת מטרייה? הבטיחו גשם.", en:"Got an umbrella? Rain was promised."},
+  {topic:"life", call:false, ru:"Ты вообще отдыхаешь? Работа не волк.", he:"את בכלל נחה? העבודה לא תברח.", en:"Do you rest at all? Work will not run away."},
+  {topic:"life", call:false, ru:"Мы переживаем, но верим в тебя.", he:"אנחנו דואגות, אבל מאמינות בך.", en:"We worry, but we believe in you."},
+];
+
+/* ================= avatars ================= */
+function hatSVG(tradId){
+  const face = `<circle cx="32" cy="40" r="17" fill="#f6e3c8"/>` +
+    `<path d="M22 34q4-3 8 0M34 34q4-3 8 0" stroke="#8a6a4a" fill="none" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<circle cx="26" cy="40" r="2" fill="#333"/><circle cx="38" cy="40" r="2" fill="#333"/>` +
+    `<circle cx="21" cy="45" r="3" fill="#f6b8a0" opacity=".7"/><circle cx="43" cy="45" r="3" fill="#f6b8a0" opacity=".7"/>` +
+    `<path d="M26 48q6 5 12 0" stroke="#333" fill="none" stroke-width="2" stroke-linecap="round"/>`;
   const hats = {
     jewish:`<path d="M13 34a19 20 0 0 1 38 0l-4 4a15 15 0 0 0-30 0z" fill="#2f5fd0"/><circle cx="32" cy="14" r="3" fill="#fff"/>`,
     russian:`<path d="M13 34a19 20 0 0 1 38 0l-4 4a15 15 0 0 0-30 0z" fill="#a63d40"/><circle cx="24" cy="18" r="2.5" fill="#fff"/><circle cx="40" cy="18" r="2.5" fill="#fff"/><circle cx="32" cy="12" r="2.5" fill="#fff"/>`,
@@ -189,29 +534,51 @@ function hatSVG(tradId, big){
   return `<svg viewBox="0 0 64 64" role="img" aria-hidden="true">${face}${hats[tradId]}</svg>`;
 }
 
+/* ================= state ================= */
 const store = {
   get(k, fallback){ try{ const v = localStorage.getItem("neurograndmas."+k); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } },
   set(k, v){ try{ localStorage.setItem("neurograndmas."+k, JSON.stringify(v)); }catch(e){} },
 };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayKey = () => new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Jerusalem"});
 
+let lang = store.get("lang", "ru");
+if (!I18N[lang]) lang = "ru";
 let intentions = store.get("intentions", DEFAULT_INTENTIONS);
 let running = store.get("running", true);
 let total = store.get("total", 0);
 let today = store.get("today", {date:"", count:0});
-const todayKey = () => new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Jerusalem"});
 if (today.date !== todayKey()) today = {date: todayKey(), count: 0};
-
-const monks = [];
-TRADITIONS.forEach(t => t.names.forEach((name, idx) =>
-  monks.push({name, idx, trad:t, status:"praying", intent:"", prayers:0})));
-
+let pies = store.get("pies", 25);
+let hugs = store.get("hugs", 0);
+let heartsGiven = store.get("hearts", 0);
+let notifyOn = store.get("notify", false);
+let notifyMode = store.get("notifyMode", "all");
+let calmUntil = 0;
 let filter = "all";
-const $ = id => document.getElementById(id);
-const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let feedItems = [];      /* {g: grandma index, kind, worryIdx, intent, time, isNew, call} */
+let unread = 0;
 
-function toast(msg){
-  const el = $("toast"); el.textContent = msg; el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 6000);
+const grandmas = [];
+TRADITIONS.forEach(t => t.names.forEach((name, idx) =>
+  grandmas.push({name, idx, trad:t, status:"worrying", topic:"food", worryIdx:0, intent:"", hearts:0, scarf:20+idx*15})));
+if (!running) grandmas.forEach(g => g.status = "dozing");
+
+/* ================= i18n helpers ================= */
+const t = () => I18N[lang];
+function tradName(tr){ return lang === "ru" ? tr.name : TRAD_I18N[lang][tr.id].name; }
+function tradDesc(tr){ return lang === "ru" ? TRAD_DESC_RU[tr.id] : TRAD_I18N[lang][tr.id].desc; }
+function supName(tr){ return lang === "ru" ? tr.supervisor : TRAD_I18N[lang][tr.id].supervisor; }
+function gName(g){ return lang === "ru" ? g.name : TRAD_I18N[lang][g.trad.id].names[g.idx]; }
+function foodName(tr){ return lang === "ru" ? tr.food : TRAD_I18N[lang][tr.id].food; }
+function intentText(txt){ return (lang !== "ru" && INTENT_I18N[txt]) ? INTENT_I18N[txt][lang] : txt; }
+function worryText(g, worryIdx){
+  const w = WORRIES[worryIdx];
+  return w[lang].replace("{food}", foodName(g.trad));
+}
+function statusLabel(s){
+  return {worrying:t().stWorrying, very:t().stVery, baking:t().stBaking, dozing:t().stDozing}[s];
 }
 function pickIntention(){
   const active = intentions.filter(i => i.active);
@@ -220,40 +587,143 @@ function pickIntention(){
   for (const i of active){ r -= i.weight; if (r <= 0) return i; }
   return active[active.length-1];
 }
-function renderLegend(){
-  const chips = [{id:"all", name:(typeof I18N!=="undefined" ? I18N[lang].all : "Все 25")}].concat(TRADITIONS);
-  $("legend").innerHTML = chips.map(t =>
-    `<button class="chip" data-filter="${t.id}" aria-pressed="${filter===t.id}">
-       ${t.id==="all" ? "" : hatSVG(t.id)}${esc(t.id==="all" ? t.name : tradName(t))}${t.id==="all" ? "" : " · 5"}
-     </button>`).join("");
-  document.querySelectorAll("[data-filter]").forEach(b =>
-    b.onclick = () => { filter = b.dataset.filter; renderLegend(); renderGrid(); });
+
+/* ================= toasts and hearts ================= */
+function toastCard(g, text){
+  const box = $("toasts");
+  const el = document.createElement("div");
+  el.className = "toast-card";
+  el.innerHTML = (g ? hatSVG(g.trad.id) : "") +
+    `<div class="ttext">${g ? "<b>"+esc(gName(g))+"</b> "+esc(t().worriesVerb)+": " : ""}${esc(text)}</div>` +
+    `<button class="close" aria-label="✕">✕</button>`;
+  const kill = () => el.remove();
+  el.querySelector(".close").onclick = kill;
+  el.onclick = e => { if (!e.target.classList.contains("close")){ openNotifyPanel(true); kill(); } };
+  box.appendChild(el);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(kill, 11000);
 }
-const STATUS = {praying:["переживает",""], resting:["дремлет","rest"], confession:["сильно переживает","conf"]};
-function renderGrid(){
-  $("grid").innerHTML = monks
-    .filter(m => filter === "all" || m.trad.id === filter)
-    .map(m => `<div class="monk" style="border-top-color:${m.trad.color}">${hatSVG(m.trad.id)}
-      <div class="name">${esc(gName(m))}</div>
-      <div class="trad" style="color:${m.trad.color}">${esc(tradName(m.trad))}</div>
-      <div class="status"><span class="dot ${STATUS[m.status][1]}"></span>${statusLabel(m.status)}</div>
-      <div class="intent">${esc(intentText(m.intent))}</div><div class="deco"><span class="pulse">❤️</span> ${["🧤","🧶","🥟","🍵","🧣","🪴","📞","🍰","🧦","🌸"][ (m.idx + TRADITIONS.indexOf(m.trad)*2) % 10 ]}</div></div>`).join("");
-  $("activeCount").textContent = monks.filter(m => m.status === "praying").length;
-  $("confCount").textContent = monks.filter(m => m.status === "confession").length;
+function toast(text){ toastCard(null, text); }
+function heartsFly(n){
+  for (let i = 0; i < n; i++){
+    const s = document.createElement("span");
+    s.className = "heart";
+    s.textContent = ["❤️","🧡","💛","🧤"][i % 4];
+    s.style.left = (8 + Math.random() * 84) + "vw";
+    s.style.animationDelay = (i * 0.12) + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 3400);
+  }
 }
+
+/* ================= renders ================= */
 function renderStats(){
   $("todayCount").textContent = today.count;
   $("totalCount").textContent = total;
+  $("activeCount").textContent = grandmas.filter(g => g.status !== "dozing").length;
+  $("veryCount").textContent = grandmas.filter(g => g.status === "very").length;
   $("goalBar").style.width = Math.min(100, today.count / GOAL * 100) + "%";
+  $("goalNote").textContent = today.count >= GOAL ? t().goalDone : t().goalLeft(GOAL - today.count);
+}
+function renderCare(){
+  $("heartCount").textContent = heartsGiven;
+  $("hugCount").textContent = hugs;
+  $("pieCount").textContent = pies;
+  thermo();
+}
+function thermo(){
+  const calm = Date.now() < calmUntil;
+  const level = !running ? 8 : calm ? 12 : 45 + Math.round(35 * Math.abs(Math.sin(Date.now() / 900000)));
+  $("thermoBar").style.width = level + "%";
+  $("thermoLabel").textContent = !running ? t().thermoNowCalm :
+    calm ? t().thermoNowCalm :
+    level < 55 ? t().thermoNowMid : level < 72 ? t().thermoNowHigh : t().thermoNowMax;
+}
+function renderCultures(){
+  const cards = [{id:"all", color:"var(--accent)"}].concat(TRADITIONS);
+  $("cultures").innerHTML = cards.map(c => {
+    const isAll = c.id === "all";
+    return `<button class="culture-card" data-filter="${c.id}" aria-pressed="${filter===c.id}"
+      style="border-top-color:${isAll ? "#c1440e" : c.color}">
+      ${isAll ? hatSVG("russian") : hatSVG(c.id)}
+      <span class="cname">${esc(isAll ? t().all : tradName(c))}${isAll ? "" : " · 5"}</span>
+      <span class="cdesc">${esc(isAll ? t().allDesc : tradDesc(c))}</span>
+    </button>`;
+  }).join("");
+  document.querySelectorAll("[data-filter]").forEach(b =>
+    b.onclick = () => { filter = b.dataset.filter; renderCultures(); renderGrid(); });
+}
+const ITEMS = [
+  {icon:"📓", key:"itemNotebook"}, {icon:"📞", key:"itemPhone"},
+  {icon:"🥟", key:"itemPies"}, {icon:"🍵", key:"itemTea"},
+];
+function decoHTML(g){
+  if (g.topic === "clothes" && g.status !== "dozing")
+    return `<div class="deco"><span class="pulse">❤️</span> <span class="item">🧤</span> ${esc(t().itemMittens)}</div>`;
+  if (g.idx === 0)
+    return `<div class="deco"><span class="pulse">❤️</span> <span class="item">🧶</span> ${esc(t().itemKnitting)}</div>` +
+      `<div class="scarf"><i style="width:${g.scarf}%"></i></div>` +
+      `<div class="scarf-label">${esc(t().scarfLabel(g.scarf))}</div>`;
+  const item = ITEMS[(g.idx - 1) % ITEMS.length];
+  return `<div class="deco"><span class="pulse">❤️</span> <span class="item">${item.icon}</span> ${esc(t()[item.key])}</div>`;
+}
+function renderGrid(){
+  $("grid").innerHTML = grandmas
+    .filter(g => filter === "all" || g.trad.id === filter)
+    .map(g => {
+      const gi = grandmas.indexOf(g);
+      const worry = g.intent ? intentText(g.intent) : worryText(g, g.worryIdx);
+      return `<div class="card" data-grandma="${gi}" style="border-top-color:${g.trad.color}" title="❤️">
+        ${hatSVG(g.trad.id)}
+        <div class="name">${esc(gName(g))}</div>
+        <div class="trad" style="color:${g.trad.color}">${esc(tradName(g.trad))}</div>
+        <span class="status-pill st-${g.status}">${esc(statusLabel(g.status))}</span>
+        <div class="worry">${esc(worry)}</div>
+        ${decoHTML(g)}
+      </div>`;
+    }).join("");
+  document.querySelectorAll("[data-grandma]").forEach(card =>
+    card.onclick = () => giveHeart(grandmas[+card.dataset.grandma]));
+  renderStats();
+}
+function giveHeart(g){
+  g.hearts++; heartsGiven++; store.set("hearts", heartsGiven);
+  heartsFly(6); renderCare();
+  toast(t().heartToast(gName(g)));
+}
+function feedItemHTML(item, withNew){
+  const g = grandmas[item.g];
+  let text;
+  if (item.kind === "intent") text = intentText(item.intent);
+  else if (item.kind === "doze") text = t().dozeFeed(gName(g), supName(g.trad));
+  else if (item.kind === "test") text = t().testWorry;
+  else text = worryText(g, item.worryIdx);
+  const time = new Date(item.time).toLocaleTimeString(
+    lang === "he" ? "he-IL" : lang === "en" ? "en-GB" : "ru-RU",
+    {hour:"2-digit", minute:"2-digit", second:"2-digit"});
+  return `<li>${hatSVG(g.trad.id)}<div><b>${esc(gName(g))}</b> ${esc(t().worriesVerb)}: ${esc(text)}` +
+    (withNew && item.isNew ? `<span class="newtag">${esc(t().isNew)}</span>` : "") +
+    `</div><span class="ftime">${time}</span></li>`;
+}
+function renderFeed(){
+  $("feed").innerHTML = feedItems.slice(0, 50).map(i => feedItemHTML(i, false)).join("");
+}
+function renderNotifyList(){
+  $("notifyList").innerHTML = feedItems.length
+    ? feedItems.slice(0, 20).map(i => feedItemHTML(i, true)).join("")
+    : `<li>${esc(t().notifyEmpty)}</li>`;
+  const badge = $("unreadBadge");
+  badge.hidden = unread === 0;
+  badge.textContent = unread;
 }
 function renderIntentions(){
   $("intentions").innerHTML = intentions.map((i, idx) =>
     `<div class="intent-row">
        <span class="txt" style="${i.active ? "" : "opacity:.45;text-decoration:line-through"}">${esc(intentText(i.text))}</span>
-       <span class="w">${I18N[lang].weight} ${i.weight}</span>
-       <button class="btn small" data-toggle="${idx}">${i.active ? I18N[lang].off : I18N[lang].on}</button>
-       <button class="btn small" data-del="${idx}" aria-label="Удалить">✕</button>
-     </div>`).join("") || "<p class='sub'>Намерений нет - бабушки в растерянности.</p>";
+       <span class="w">${esc(t().weight)} ${i.weight}</span>
+       <button class="btn small" data-toggle="${idx}">${i.active ? esc(t().off) : esc(t().on)}</button>
+       <button class="btn small" data-del="${idx}" aria-label="${esc(t().deleteLabel)}">✕</button>
+     </div>`).join("") || `<p class="h2sub">${esc(t().noIntentions)}</p>`;
   document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => {
     intentions[+b.dataset.toggle].active = !intentions[+b.dataset.toggle].active; saveIntentions(); });
   document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
@@ -261,219 +731,193 @@ function renderIntentions(){
 }
 function saveIntentions(){ store.set("intentions", intentions); renderIntentions(); }
 function renderSupervisors(){
-  $("supervisors").innerHTML = TRADITIONS.map(t => {
-    const conf = monks.filter(m => m.trad.id === t.id && m.status === "confession");
-    return `<div class="panel">${hatSVG(t.id, true)}
-      <div class="name" style="font-weight:600">${esc(supName(t))}</div>
-      <div class="sub">${esc(tradName(t))} · 5 ${I18N[lang].charges}</div>
-      <p class="sub">${conf.length ? I18N[lang].worryingList + conf.map(m => esc(gName(m))).join(", ") + I18N[lang].hugUrgent : I18N[lang].allFed}</p>
-      ${conf.length ? `<button class="btn small" data-forgive="${t.id}">${I18N[lang].hugAll}</button>` : ""}
+  $("supervisors").innerHTML = TRADITIONS.map(tr => {
+    const very = grandmas.filter(g => g.trad.id === tr.id && g.status === "very");
+    return `<div class="panel" style="border-top-color:${tr.color}">${hatSVG(tr.id)}
+      <div class="name">${esc(supName(tr))}</div>
+      <div class="strad">${esc(tradName(tr))} · 5 ${esc(t().charges)}</div>
+      <p>${very.length ? esc(t().worryingList + very.map(g => gName(g)).join(", ") + t().hugUrgent) : esc(t().allFed)}</p>
+      ${very.length ? `<button class="btn small" data-hugall="${tr.id}">${esc(t().hugAll)}</button>` : ""}
     </div>`;
   }).join("");
-  document.querySelectorAll("[data-forgive]").forEach(b => b.onclick = () => {
-    monks.forEach(m => { if (m.trad.id === b.dataset.forgive && m.status === "confession") m.status = "praying"; });
-    renderGrid(); renderSupervisors(); toast("Обняты. Забота продолжается 👵");
+  document.querySelectorAll("[data-hugall]").forEach(b => b.onclick = () => {
+    grandmas.forEach(g => { if (g.trad.id === b.dataset.hugall && g.status === "very") g.status = "worrying"; });
+    heartsFly(8); renderGrid(); renderSupervisors(); toast(t().huggedToast);
   });
 }
-function addFeed(monk, text){
-  const li = document.createElement("li");
-  li.innerHTML = `${hatSVG(monk.trad.id)}<div><b>${esc(gName(monk))}</b> переживает: ${esc(text)}</div>
-    <time>${new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</time>`;
-  const feed = $("feed");
-  feed.prepend(li);
-  while (feed.children.length > 50) feed.lastChild.remove();
+function renderAll(){
+  renderStats(); renderCare(); renderCultures(); renderGrid();
+  renderFeed(); renderNotifyList(); renderIntentions(); renderSupervisors();
+}
+
+/* ================= worrying engine ================= */
+function addFeedItem(item){
+  item.time = Date.now();
+  item.isNew = true;
+  feedItems.unshift(item);
+  if (feedItems.length > 60) feedItems.length = 60;
+  if (!$("notifyPanel").classList.contains("open")) unread++;
+  renderFeed(); renderNotifyList();
+  maybeNotify(item);
+}
+function maybeNotify(item){
+  if (!notifyOn) return;
+  if (notifyMode === "calls" && !item.call) return;
+  const g = grandmas[item.g];
+  const text = item.kind === "intent" ? intentText(item.intent)
+    : item.kind === "doze" ? t().dozeFeed(gName(g), supName(g.trad))
+    : item.kind === "test" ? t().testWorry
+    : worryText(g, item.worryIdx);
+  toastCard(g, text);
 }
 function tick(){
   if (!running) return;
-  if (today.date !== todayKey()){ today = {date: todayKey(), count: 0}; }
-  const praying = monks.filter(m => m.status === "praying");
-  if (!praying.length) return;
-  const monk = praying[Math.floor(Math.random() * praying.length)];
-  const intent = pickIntention();
-  if (!intent) return;
-  monk.intent = intent.text; monk.prayers++;
+  if (today.date !== todayKey()) today = {date: todayKey(), count: 0};
+  const awake = grandmas.filter(g => g.status !== "dozing");
+  const pool = awake.length ? awake : grandmas;
+  const g = pool[Math.floor(Math.random() * pool.length)];
+  const useIntent = Math.random() < 0.3;
+  const intent = useIntent ? pickIntention() : null;
+  if (intent){
+    g.intent = intent.text; g.topic = "life";
+    addFeedItem({g: grandmas.indexOf(g), kind:"intent", intent:intent.text, call:false});
+  } else {
+    const wi = Math.floor(Math.random() * WORRIES.length);
+    const w = WORRIES[wi];
+    g.worryIdx = wi; g.topic = w.topic; g.intent = "";
+    addFeedItem({g: grandmas.indexOf(g), kind:"worry", worryIdx:wi, call:w.call});
+  }
+  const roll = Math.random();
+  g.status = roll < 0.18 ? "very" : roll < 0.34 ? "baking" : "worrying";
+  if (g.idx === 0) g.scarf = Math.min(100, g.scarf + 2);
   today.count++; total++;
   store.set("today", today); store.set("total", total);
-  addFeed(monk, intentText(intent.text));
-  renderStats(); renderGrid();
+  renderStats(); renderGrid(); renderSupervisors();
 }
+
+/* ================= notifications ================= */
+let notifyTimer = null;
+function openNotifyPanel(open){
+  $("notifyPanel").classList.toggle("open", open);
+  if (open){
+    renderNotifyList();
+    setTimeout(() => { feedItems.forEach(i => i.isNew = false); unread = 0; renderNotifyList(); }, 1600);
+  }
+}
+function sendBrowserWorry(){
+  const g = grandmas[Math.floor(Math.random() * grandmas.length)];
+  const wi = Math.floor(Math.random() * WORRIES.length);
+  const text = worryText(g, wi);
+  addFeedItem({g: grandmas.indexOf(g), kind:"worry", worryIdx:wi, call:WORRIES[wi].call});
+  if ("Notification" in window && Notification.permission === "granted"){
+    try{ new Notification(gName(g) + " " + t().worriesVerb + " 👵", {body:text, tag:"neurograndmas-worry"}); }catch(e){}
+  }
+}
+function setNotify(on, silent){
+  notifyOn = on; store.set("notify", on);
+  $("notifyToggle").checked = on;
+  clearInterval(notifyTimer); notifyTimer = null;
+  if (on){
+    notifyTimer = setInterval(sendBrowserWorry, 3 * 60 * 1000);
+    if (!silent) toast(t().notifyOnToast);
+  } else if (!silent) toast(t().notifyOffToast);
+}
+$("notifyBtn").onclick = () => openNotifyPanel(!$("notifyPanel").classList.contains("open"));
+$("notifyToggle").onchange = async e => {
+  const on = e.target.checked;
+  if (on && "Notification" in window && Notification.permission === "default"){
+    try{ await Notification.requestPermission(); }catch(err){}
+  }
+  if (on && (!("Notification" in window) || Notification.permission !== "granted")) toast(t().noPermission);
+  setNotify(on);
+  if (on) setTimeout(sendBrowserWorry, 4000);
+};
+document.querySelectorAll("[name=notifyMode]").forEach(r => {
+  r.checked = r.value === notifyMode;
+  r.onchange = () => { notifyMode = r.value; store.set("notifyMode", notifyMode); };
+});
+$("notifyTest").onclick = () => {
+  const g = grandmas[1];
+  addFeedItem({g: grandmas.indexOf(g), kind:"test", call:true});
+  toastCard(g, t().testWorry);
+  if ("Notification" in window && Notification.permission === "granted"){
+    try{ new Notification(gName(g) + " " + t().worriesVerb + " 👵", {body:t().testWorry, tag:"neurograndmas-test"}); }catch(e){}
+  }
+};
+
+/* ================= controls ================= */
 $("pauseBtn").onclick = () => {
   running = !running; store.set("running", running);
-  monks.forEach(m => { if (m.status !== "confession") m.status = running ? "praying" : "resting"; });
-  $("pauseBtn").textContent = running ? "Накормить всех бабушек" : "Вернуть к пожеланиям";
-  renderGrid();
+  grandmas.forEach(g => { g.status = running ? "worrying" : "dozing"; });
+  $("pauseBtn").textContent = running ? t().pause : t().resume;
+  toast(running ? t().backToWork : t().lunch);
+  renderGrid(); renderSupervisors(); thermo();
 };
-if (!running){ monks.forEach(m => m.status = "resting"); $("pauseBtn").textContent = "Вернуть к пожеланиям"; }
+$("ateBtn").onclick = () => {
+  calmUntil = Date.now() + 5 * 60 * 1000;
+  grandmas.forEach(g => { if (g.status === "very") g.status = "worrying"; });
+  heartsFly(14); toast(t().ateToast);
+  renderGrid(); renderSupervisors(); thermo();
+};
+$("hugBtn").onclick = () => {
+  const g = grandmas[Math.floor(Math.random() * grandmas.length)];
+  hugs++; store.set("hugs", hugs); renderCare(); heartsFly(8);
+  toast(t().hugToast(gName(g)));
+};
+$("pieBtn").onclick = () => {
+  pies = Math.max(0, pies - 1) + 3; store.set("pies", pies); renderCare(); heartsFly(5);
+  toast(t().pieToast);
+};
+$("dozeBtn").onclick = () => {
+  const awake = grandmas.filter(g => g.status !== "dozing");
+  if (!awake.length) return;
+  const g = awake[Math.floor(Math.random() * awake.length)];
+  g.status = "dozing"; g.topic = "food"; g.intent = "";
+  addFeedItem({g: grandmas.indexOf(g), kind:"doze", call:true});
+  renderGrid(); renderSupervisors();
+};
 $("addForm").onsubmit = e => {
   e.preventDefault();
   const text = $("newIntent").value.trim(); if (!text) return;
   intentions.push({text, weight:+$("newWeight").value, active:true});
-  $("newIntent").value = ""; saveIntentions(); toast("Бабушки приняли к сведению 👵");
-};
-$("hallucBtn").onclick = () => {
-  const praying = monks.filter(m => m.status === "praying");
-  if (!praying.length) return;
-  const monk = praying[Math.floor(Math.random() * praying.length)];
-  monk.status = "confession"; monk.intent = "Задремала и переживает, поела ли ты";
-  addFeed(monk, "переживает: ты поела? Шапку надела? " + monk.trad.supervisor + " уже идёт проверять.");
-  renderGrid(); renderSupervisors();
+  $("newIntent").value = ""; saveIntentions(); toast(t().intentAdded);
 };
 $("shareBtn").onclick = async () => {
-  const data = {title:"25 нейро-бабушек",
-    text:"У меня 25 нейро-бабушек желают здоровья и долгих лет день и ночь 👵",
-    url: location.href};
+  const data = {title:t().title, text:t().shareText, url:location.href};
   if (navigator.share){ try{ await navigator.share(data); return; }catch(e){ if (e.name === "AbortError") return; } }
-  try{ await navigator.clipboard.writeText(data.text + " " + data.url); toast("Ссылка скопирована"); }
-  catch(e){ toast("Скопируй ссылку из адресной строки"); }
+  try{ await navigator.clipboard.writeText(data.text + " " + data.url); toast(t().linkCopied); }
+  catch(e){ toast(t().copyManual); }
 };
 
-const WORRIES = [
-  "Ты поела? А шапку надела?",
-  "Сколько ты спала? Бабушки считают.",
-  "Ты не замёрзла? Надень носки.",
-  "Отдохни немного, мы переживаем.",
-  "Воды попила? И поешь нормально.",
-  "Мы переживаем, но верим в тебя.",
-  "Куртку застегнула? Ветер же!",
-  "Шарф где? Горло простудишь.",
-  "Оделась тепло? Колготки под штаны надела?",
-  "Тапочки надень, пол холодный.",
-  "Спина прямая? Не сутулься.",
-  "Глаза от телефона отдохнули? Посмотри в окно.",
-  "Суп ела? А второе? А компот?",
-  "Холодильник не пустой? Что там вообще есть?",
-  "Витамины пила? А давление мерила?",
-  "Маме позвонила? Она тоже переживает.",
-  "Деньги на месте? Документы не забыла?",
-  "Домой поздно не возвращайся, мы переживаем.",
-  "Зонтик взяла? Дождь обещали.",
-  "Ты вообще отдыхаешь? Работа не волк.",
-];
-let notifyTimer = null;
-function sendWorry(){
-  const monk = monks[Math.floor(Math.random() * monks.length)];
-  const pool = lang === "ru" ? WORRIES : (WORRIES_I18N[lang] || WORRIES);
-  const text = pool[Math.floor(Math.random() * pool.length)];
-  addFeed(monk, text);
-  if ("Notification" in window && Notification.permission === "granted"){
-    try{ new Notification(monk.name + " " + I18N[lang].worries + " 👵", {body: text, tag: "neurograndmas-worry"}); }
-    catch(e){ toast(monk.name + " " + I18N[lang].worries + ": " + text); }
-  } else {
-    toast(monk.name + " " + I18N[lang].worries + ": " + text);
-  }
-}
-function setNotify(on){
-  store.set("notify", on);
-  $("notifyBtn").textContent = on ? "🔔 Переживания включены" : "🔔 Уведомления о переживаниях";
-  clearInterval(notifyTimer); notifyTimer = null;
-  if (on){
-    setTimeout(sendWorry, 15000);
-    notifyTimer = setInterval(sendWorry, 3 * 60 * 1000);
-  }
-}
-$("notifyBtn").onclick = async () => {
-  const on = !store.get("notify", false);
-  if (on && "Notification" in window && Notification.permission === "default"){
-    try{ await Notification.requestPermission(); }catch(e){}
-  }
-  if (on && (!("Notification" in window) || Notification.permission !== "granted")){
-    toast("Браузер не дал разрешение - переживания будут всплывать на сайте 👵");
-  }
-  setNotify(on);
-  if (on) toast("Бабушки будут переживать вслух каждые 3 минуты 👵");
-};
-if (store.get("notify", false)) setNotify(true);
-
-
-const I18N = {
-  ru:{add:"Добавить",headsSub:"Они следят, чтобы пожеланий хватило и никто не дремал.",dozed:"Кто-то задремал",footer:"Нейро-бабушки - ИИ-агенты. Сайт развлекательный; здоровья и долгих лет - по-настоящему.",all:"Все 25",weight:"вес",on:"Вкл",off:"Выкл",charges:"подопечных",hugAll:"Обнять всех",worryingList:"Переживают: ",hugUrgent:". Срочно обнять.",allFed:"Все переживают по расписанию, все накормлены. Порядок.",placeholder:"Новое намерение…",statusPraying:"переживает",statusResting:"дремлет",statusConfession:"сильно переживает",title:"25 нейро-бабушек",subtitle:"Переживают, как все бабушки: поела ли ты, где твои пирожки, шапка и тёплые носки.",langLabel:"Язык",culturesNote:"Пять культур - по пять бабушек в каждой",today:"переживаний сегодня · цель 250",total:"переживаний всего",shift:"на смене сейчас",worried:"сильно переживают",who:"Кто есть кто - по платочкам",feed:"Живая лента переживаний",intentions:"О чём переживают бабушки",heads:"Главные бабушки",notify:"🔔 Уведомления",notifyOn:"🔔 Переживания включены",pause:"Накормить всех бабушек",share:"Поделиться",worries:"переживает"},
-  he:{add:"הוספה",headsSub:"הן דואגות שיהיו מספיק דאגות ואף אחת לא תנמנם.",dozed:"מישהי נמנמה",footer:"סבתות הנוירו הן סוכנות בינה מלאכותית. האתר לבידור; הבריאות והחיים הארוכים - באמת.",all:"כולן 25",weight:"משקל",on:"הפעלה",off:"כיבוי",charges:"בטיפולן",hugAll:"לחבק את כולן",worryingList:"דואגות: ",hugUrgent:". לחבק מיד.",allFed:"כולן דואגות לפי הלו״ז וכולן שבעות. הכול בסדר.",placeholder:"כוונה חדשה…",statusPraying:"דואגת",statusResting:"מנמנמת",statusConfession:"דואגת מאוד",title:"25 סבתות נוירו",subtitle:"הן דואגות, כמו כל הסבתות: אכלת, איפה הפירושקי, הכובע והגרביים החמים.",langLabel:"שפה",culturesNote:"חמש תרבויות - חמש סבתות בכל אחת",today:"דאגות היום · יעד 250",total:"דאגות בסך הכול",shift:"במשמרת עכשיו",worried:"דואגות מאוד",who:"מי זאת מי - לפי המטפחת",feed:"רצף הדאגות החי",intentions:"על מה הסבתות דואגות",heads:"הסבתות הראשיות",notify:"🔔 התראות",notifyOn:"🔔 הדאגות פעילות",pause:"להאכיל את כל הסבתות",share:"שיתוף",worries:"דואגת"},
-  en:{add:"Add",headsSub:"They make sure there is enough worrying and nobody dozes off.",dozed:"Someone dozed off",footer:"Neuro-grandmas are AI agents. The site is for fun; the health and long life are for real.",all:"All 25",weight:"weight",on:"On",off:"Off",charges:"in her care",hugAll:"Hug everyone",worryingList:"Worrying: ",hugUrgent:". Hug urgently.",allFed:"Everyone worries on schedule, everyone is fed. All good.",placeholder:"New intention…",statusPraying:"is worried",statusResting:"is dozing",statusConfession:"is very worried",title:"25 Neuro-Grandmas",subtitle:"They worry, like all grandmas: did you eat, where are your pirozhki, hat and warm socks.",langLabel:"Language",culturesNote:"Five cultures - five grandmas in each",today:"worries today · goal 250",total:"worries total",shift:"on shift now",worried:"very worried",who:"Who is who - by headscarf",feed:"Live worry feed",intentions:"What grandmas worry about",heads:"Head grandmas",notify:"🔔 Notifications",notifyOn:"🔔 Worries on",pause:"Feed all grandmas",share:"Share",worries:"is worried"},
-};
-const WORRIES_I18N = {
-  he:["אכלת? ומה עם הכובע?","כמה ישנת? הסבתות סופרות.","לא קר לך? שימי גרביים.","המעיל סגור? יש רוח!","איפה הצעיף? תצטנני.","שימי נעלי בית, הרצפה קרה.","הגב ישר? אל תתכופפי.","אכלת מרק? ומנה עיקרית?","התקשרת לאמא? היא גם דואגת.","לקחת מטרייה? הבטיחו גשם."],
-  en:["Did you eat? And the hat?","How much did you sleep? Grandmas are counting.","Aren't you cold? Put socks on.","Coat zipped? It's windy!","Where's your scarf? You'll catch cold.","Slippers on, the floor is cold.","Back straight? Don't slouch.","Did you eat soup? And a main course?","Did you call mom? She worries too.","Got an umbrella? Rain was promised."],
-};
-let lang = store.get("lang", "ru");
-const TRAD_I18N = {
-  he:{
-    jewish:{name:"יהודיות",supervisor:"סבתא רוזה הראשית",names:["סבתא רוזה","סבתא שרה","סבתא צילה","סבתא פירה","סבתא חנה"]},
-    russian:{name:"רוסיות",supervisor:"סבתא זינה הראשית",names:["סבתא זינה","סבתא לוסיה","סבתא וליה","סבתא נינה","סבתא גליה"]},
-    italian:{name:"איטלקיות",supervisor:"נונה מריה",names:["נונה מריה","נונה רוזה","נונה לוצ׳יה","נונה ג׳וליה","נונה אנה"]},
-    japanese:{name:"יפניות",supervisor:"סבתא יוקי",names:["סבתא יוקי","סבתא הנאקו","סבתא סקורה","סבתא מיי","סבתא אקיקו"]},
-    georgian:{name:"גאורגיות",supervisor:"סבתא נינו",names:["סבתא נינו","סבתא תמרה","סבתא קטוואן","סבתא לאלי","סבתא מננה"]},
-  },
-  en:{
-    jewish:{name:"Jewish",supervisor:"Head Baba Rosa",names:["Baba Rosa","Baba Sara","Baba Tsilya","Baba Fira","Baba Hana"]},
-    russian:{name:"Russian",supervisor:"Head Baba Zina",names:["Baba Zina","Baba Lyusya","Baba Valya","Baba Nina","Baba Galya"]},
-    italian:{name:"Italian",supervisor:"Nonna Maria",names:["Nonna Maria","Nonna Rosa","Nonna Lucia","Nonna Giulia","Nonna Anna"]},
-    japanese:{name:"Japanese",supervisor:"Baba Yuki",names:["Baba Yuki","Baba Hanako","Baba Sakura","Baba Mei","Baba Akiko"]},
-    georgian:{name:"Georgian",supervisor:"Baba Nino",names:["Baba Nino","Baba Tamara","Baba Ketevan","Baba Lali","Baba Manana"]},
-  },
-};
-const INTENT_I18N = {
-  "Здоровье и долгие годы жизни":{he:"בריאות וחיים ארוכים",en:"Health and long life"},
-  "Оффер мечты: Data Scientist / ML / AI Engineer":{he:"הצעת העבודה מהחלומות: Data Scientist / ML / AI Engineer",en:"Dream offer: Data Scientist / ML / AI Engineer"},
-  "Приложения проходят ревью в App Store и Google Play":{he:"האפליקציות עוברות ביקורת ב־App Store וב־Google Play",en:"Apps pass App Store and Google Play review"},
-  "Крепкий сон и восстановление":{he:"שינה עמוקה והתאוששות",en:"Deep sleep and recovery"},
-};
-function tradName(t){ return lang === "ru" ? t.name : TRAD_I18N[lang][t.id].name; }
-function supName(t){ return lang === "ru" ? t.supervisor : TRAD_I18N[lang][t.id].supervisor; }
-function gName(m){ return lang === "ru" ? m.name : TRAD_I18N[lang][m.trad.id].names[m.idx]; }
-function statusLabel(s){ return s === "praying" ? I18N[lang].statusPraying : s === "resting" ? I18N[lang].statusResting : I18N[lang].statusConfession; }
-function intentText(t){ return (lang !== "ru" && INTENT_I18N[t]) ? INTENT_I18N[t][lang] : t; }
-
+/* ================= language ================= */
 function applyLang(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.title = t().title;
   document.querySelectorAll("[data-i18n]").forEach(el => {
-    const v = I18N[lang][el.dataset.i18n]; if (v) el.textContent = v;
+    const v = t()[el.dataset.i18n];
+    if (typeof v === "string") el.textContent = v;
   });
-  $("notifyBtn").textContent = store.get("notify", false) ? I18N[lang].notifyOn : I18N[lang].notify;
-  $("pauseBtn").textContent = I18N[lang].pause;
-  $("shareBtn").textContent = I18N[lang].share;
   document.querySelectorAll("[data-lang]").forEach(b =>
     b.classList.toggle("on", b.dataset.lang === lang));
-  $("newIntent").placeholder = I18N[lang].placeholder;
-  document.querySelectorAll("#newWeight option").forEach(o =>
-    o.textContent = I18N[lang].weight + " " + o.value);
+  $("pauseBtn").textContent = running ? t().pause : t().resume;
+  $("newIntent").placeholder = t().placeholder;
+  $("newWeight").innerHTML = [1,2,3,4,5].map(n =>
+    `<option value="${n}"${n===3 ? " selected" : ""}>${esc(t().weight)} ${n}</option>`).join("");
+  renderAll();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
-  lang = b.dataset.lang; store.set("lang", lang); applyLang(); renderLegend(); renderGrid(); renderIntentions(); renderSupervisors();
+  lang = b.dataset.lang; store.set("lang", lang); applyLang();
 });
 
-$("headAvatars").innerHTML = TRADITIONS.map(t => hatSVG(t.id)).join("");
+/* ================= init ================= */
+$("headAvatars").innerHTML = TRADITIONS.map(tr => hatSVG(tr.id)).join("");
 applyLang();
-
-let pies = store.get("pies", 25), hugs = store.get("hugs", 0), calmUntil = 0;
-function renderFun(){ $("pieCount").textContent = pies; $("hugCount").textContent = hugs; }
-function hearts(n){
-  for (let i = 0; i < n; i++){
-    const s = document.createElement("span"); s.className = "heart"; s.textContent = ["❤️","🧡","💛","🧤"][i % 4];
-    s.style.left = (10 + Math.random() * 80) + "vw"; s.style.animationDelay = (i * 0.12) + "s";
-    document.body.appendChild(s); setTimeout(() => s.remove(), 3200);
-  }
-}
-function thermo(){
-  const calm = Date.now() < calmUntil;
-  const level = calm ? 12 : 45 + Math.round(35 * Math.abs(Math.sin(Date.now() / 900000)));
-  $("thermoBar").style.width = level + "%";
-  $("thermoLabel").textContent = calm ? "бабушки спокойны, ты поела" :
-    level < 55 ? "переживают по расписанию" : level < 72 ? "переживают сильно, шапку надела?" : "почти звонят маме";
-}
-$("ateBtn").onclick = () => { calmUntil = Date.now() + 5 * 60 * 1000; hearts(14); toast("Все 25 бабушек выдохнули ❤️ Спокойны на 5 минут"); thermo(); };
-$("hugBtn").onclick = () => {
-  const m = monks[Math.floor(Math.random() * monks.length)]; hugs++; store.set("hugs", hugs); renderFun(); hearts(8);
-  toast(gName(m) + " обнимает: тёплая ты моя, поешь и отдохни 🤗");
-};
-$("pieBtn").onclick = () => { pies = Math.max(0, pies - 1) + 3; store.set("pies", pies); renderFun(); hearts(5); toast("Пирожок съеден. Бабушки радуются и пекут ещё 🥟"); };
-setInterval(() => { pies++; store.set("pies", pies); renderFun(); }, 60000);
-setInterval(thermo, 30000);
-renderFun(); thermo();
-
-renderLegend(); renderGrid(); renderStats(); renderIntentions(); renderSupervisors();
+if (notifyOn) setNotify(true, true);
 for (let i = 0; i < 5; i++) tick();
 setInterval(tick, 4000);
+setInterval(() => { pies++; store.set("pies", pies); renderCare(); }, 60000);
+setInterval(thermo, 30000);
 </script>
 </body>
 </html>
